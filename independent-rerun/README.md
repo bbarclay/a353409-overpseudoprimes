@@ -10,7 +10,8 @@ A second implementation of the minimality proof, written without reusing the dat
 | `res.c`, `resk.c` | Resolve survivors: progression search with dynamic stop and cyclotomic cofactor cap | 4.5 min for n = 10 |
 | `fdb.py` | Check complete factorizations of 2^397-1, 2^414+1, 2^538+1, 2^614+1, 2^786+1 by exact product and primality | seconds |
 | `up.c` | Scan period 369636 from 10^15 to 175769141987274288 for 2^369636 = 1 (Montgomery arithmetic) | about 75 min |
-| `hits.py` | Classify the hits of the scan |
+| `hits.py` | Classify the hits of the scan | seconds |
+| `certs.py` | Exact-product check and PARI/GP primality proofs for every factor in the factorization certificates; writes `certificates.json` | under a minute |
 
 Build: `gcc -O3 -march=native -o prog prog.c -lm` (same pattern for the other C files).
 

@@ -45,11 +45,13 @@ Counts of periods examined: 630,861 for n = 8; 1,330,286 for n = 9; 11,432,412 f
 | `original-evidence/` | The original proof archive, extracted, plus the ZIP itself. Start with `AUDIT.md` and `REPRODUCE.md` there. ZIP SHA-256: `6bf006600226d1056634558d67cb07c84a57427038c2a6e2ed38e0879221d846` |
 | `independent-rerun/` | A second implementation written separately, with its outputs. See the README in that folder |
 
-## Caveats
+## Rigor notes and known limitations
 
-- Prime factors above 2^64 taken from published factorization tables were confirmed with probable-prime tests (BPSW), not primality certificates.
-- Floating-point lower bounds use extended precision with a safety margin on the conservative side.
-- Minimality assumes the standard fact that a repeated prime factor would need a Wieferich prime and would only give a larger number.
+- **Primality.** Every prime below 2^64 is certified by deterministic Miller-Rabin with the first 12 prime bases (valid below 3.18 x 10^23, Sorenson and Webster). Every larger factor used in a complete factorization (periods 397, 828, 1076, 1228, 1572, 2388; factors up to 112 digits) is proven prime with PARI/GP 2.15.4 `isprime`, which returns only proven results. See `independent-rerun/certs.py` and `certificates.json`. Standalone primality certificates (e.g. Primo or PARI `primecert`) are not yet included.
+- **Survivor accounting for n = 10.** 9,628 periods survive the lower bound. 9,622 go to the resolver: 9,422 eliminated by the bound, 198 by cofactor size, 1 reaches ten primes (26140), 1 is left to its factorization (2388). The other 6 are handled directly: 397, 828, 1076, 1228, 1572 by complete factorization and 369636 by the dedicated scan.
+- **Floating point.** Elimination decisions compare extended-precision logarithms with a 1e-9 margin on the conservative side: a period is discarded only if its bound exceeds log N by more than the margin. This is far larger than the rounding error, but the decisions have not yet been redone in exact integer arithmetic.
+- **Squarefree.** A repeated prime factor would need a Wieferich prime and would only give a larger number.
+- **External review.** None yet. The original archive and this rerun agree, but both were produced for the same author.
 
 ## Use of AI tools
 
