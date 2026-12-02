@@ -23,7 +23,11 @@ pip install sympy
 python verify.py
 ```
 
-This confirms the factorizations, primality, the common period and the overpseudoprime property. It does not prove minimality.
+This confirms the factorizations, primality, the common period and the overpseudoprime property. It does not prove minimality. For that, see `ledger/`.
+
+## Upper bounds for n = 11, 12, 13
+
+Valid overpseudoprimes with 11, 12 and 13 prime factors (107, 141 and 178 digits; periods 4658, 26196, 4658) are listed with their factors in `original-evidence/arithmetic/larger_witnesses.json`. They are upper bounds only and are not claimed to be minimal.
 
 ## Why these are minimal
 
@@ -44,12 +48,13 @@ Counts of periods examined: 630,861 for n = 8; 1,330,286 for n = 9; 11,432,412 f
 | `verify.py` | Quick validity check of the three values |
 | `original-evidence/` | The original proof archive, extracted, plus the ZIP itself. Start with `AUDIT.md` and `REPRODUCE.md` there. ZIP SHA-256: `6bf006600226d1056634558d67cb07c84a57427038c2a6e2ed38e0879221d846` |
 | `independent-rerun/` | A second implementation written separately, with its outputs. See the README in that folder |
+| `ledger/` | Exact-integer minimality ledgers for n = 8, 9, 10 and a one-second checker |
 
 ## Rigor notes and known limitations
 
 - **Primality.** Every prime below 2^64 is certified by deterministic Miller-Rabin with the first 12 prime bases (valid below 3.18 x 10^23, Sorenson and Webster). Every larger factor used in a complete factorization (periods 397, 828, 1076, 1228, 1572, 2388; factors up to 112 digits) is proven prime with PARI/GP 2.15.4 `isprime`, which returns only proven results. See `independent-rerun/certs.py` and `certificates.json`. Standalone primality certificates (e.g. Primo or PARI `primecert`) are not yet included.
 - **Survivor accounting for n = 10.** 9,628 periods survive the lower bound. 9,622 go to the resolver: 9,422 eliminated by the bound, 198 by cofactor size, 1 reaches ten primes (26140), 1 is left to its factorization (2388). The other 6 are handled directly: 397, 828, 1076, 1228, 1572 by complete factorization and 369636 by the dedicated scan.
-- **Floating point.** Elimination decisions compare extended-precision logarithms with a 1e-9 margin on the conservative side: a period is discarded only if its bound exceeds log N by more than the margin. This is far larger than the rounding error, but the decisions have not yet been redone in exact integer arithmetic.
+- **Exact arithmetic.** Every elimination decision has been redone with exact integers, and each surviving period has one terminal record in `ledger/`. `ledger/check_ledger.py` verifies all records in about a second. The exact run reproduces the earlier floating-point run decision for decision (same 9,628 survivors; 9,422 / 198 / 1 split).
 - **Squarefree.** A repeated prime factor would need a Wieferich prime and would only give a larger number.
 - **External review.** None yet. The original archive and this rerun agree, but both were produced for the same author.
 
