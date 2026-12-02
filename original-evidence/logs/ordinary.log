@@ -1,0 +1,11 @@
+Certified complete prime factorizations for 242 periods in 107.65344105999998 s
+Reviewed 1000 {'remainder bound': 219, 'complete factorization': 242, 'progression search': 539} elapsed 314.8270721900001
+Reviewed 2000 {'remainder bound': 219, 'complete factorization': 242, 'progression search': 1539} elapsed 334.791569383
+Reviewed 3000 {'remainder bound': 219, 'complete factorization': 242, 'progression search': 2539} elapsed 353.7475383660001
+Reviewed 4000 {'remainder bound': 219, 'complete factorization': 242, 'progression search': 3539} elapsed 356.321222478
+Reviewed 5000 {'remainder bound': 219, 'complete factorization': 242, 'progression search': 4539} elapsed 377.0775110070001
+Reviewed 6000 {'remainder bound': 219, 'complete factorization': 242, 'progression search': 5539} elapsed 377.42087396500006
+Reviewed 7000 {'remainder bound': 219, 'complete factorization': 242, 'progression search': 6539} elapsed 377.63756947599995
+Reviewed 8000 {'remainder bound': 219, 'complete factorization': 242, 'progression search': 7539} elapsed 377.7552687970001
+Reviewed 9000 {'remainder bound': 219, 'complete factorization': 242, 'progression search': 8539} elapsed 377.84420575900003
+Ordinary periods concluded {'remainder bound': 219, 'complete factorization': 242, 'progression search': 9113} [(26140, [26141, 182981, 392101, 12494921, 40778401, 105971561, 725724821, 102145892581, 1062982786321, 27598640440321], 220234821729163723760451202150015761392848131842422766258893226606689972831789742141)] in 377.8648420710001

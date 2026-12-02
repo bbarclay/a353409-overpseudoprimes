@@ -1,0 +1,5 @@
+__pycache__/
+*.bin
+*.npz
+*.o
+.DS_Store

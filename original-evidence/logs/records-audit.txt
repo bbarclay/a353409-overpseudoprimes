@@ -1,0 +1,10 @@
+Rows: 1629 exact: 1587
+1370 new primes: 13 half counts (7, 6)
+1834 new primes: 14 half counts (7, 7)
+2246 new primes: 15 half counts (7, 8)
+First exactly 13 across all exponents: 42 candidates 1147 1370
+Exclusions: 82 remaining: 669 range 2402 5402
+13098 12 primes and composite residual digits [1165, 1210] lower bound by half (10, 6)
+5402 12 primes and composite residual digits [725, 647] lower bound by half (9, 7)
+1147 candidate B: 10089118696472577 inherited primes stripped; 3 to 20 if sieve verified
+Cross-check passed.

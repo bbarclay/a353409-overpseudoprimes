@@ -1,0 +1,6 @@
+Gaussian recurrence modulo 3*2^128, followed by inversion on odd multiples: all 100001 odd m through 200001 passed.
+Also verified all exact norms and valuations by expanding Gaussian cyclotomic polynomials for 256 odd m through 511.
+k=3: 6757 half-residue witnesses among exponents up to 400002; exact proven limiting witness density coefficient 1/6/pi^2 = 1.688686 percent.
+k=4: 22963 half-residue witnesses among exponents up to 400002; exact proven limiting witness density coefficient 17/30/pi^2 = 5.741534 percent.
+k=5: 32855 half-residue witnesses among exponents up to 400002; exact proven limiting witness density coefficient 227/280/pi^2 = 8.214253 percent.
+Eight- and twelve-modulo sample witnesses all confirmed by trial division and least-order enumeration.

@@ -1,0 +1,24 @@
+# Audit of the prime-residue theorems
+
+The arguments in both archived residue notes hold, including the boundary indices m=1 and 3. The density claims are rigorous lower bounds for the prime phenomena over all positive exponents. The formulas are exact for the sufficient condition on the two coprime factors. The full density of the prime phenomena remains unknown here.
+
+## Direct checks of the proofs
+
+- For odd m, set z=1+i, U=N(Φ_m(z)), V=N(Φ_m(−z)). For m>1 the product is N(Φ_m(2i))=Φ_m(−4)=Φ_{4m}(2), using conjugacy and the odd-index identities. At m=1 the halves are 1 and 5. Each half divides one of 2^m+1±2^((m+1)/2). The two full integer factors differ by a power of two and are both odd. Hence U and V, which divide opposite full factors, are coprime. Each odd prime factor divides x²+1 with x=2^m, hence is 1 mod 4.
+- In the Möbius product for each half, the smallest nonzero term for nonsquarefree m is indexed by s=m/rad(m). For odd d≥3 the two raw norms minus 1 both have exact 2-adic valuation (d+1)/2. The unique lowest valuation survives multiplication and inversion. For squarefree m, the only possible cancellation involves the norms at d=1,3. Their pairs are (1,5) and (13,5). When 3 divides m the two 5s cancel exactly on the second side. This gives the valuations {2,(p+1)/2}, with p the smallest prime divisor other than 3, and ∞ in its absence. For nonsquarefree m both valuations are (s+1)/2.
+- An inherited prime p dividing Φ_{4m}(2) must satisfy 4m=p^j ord_p(2), where j=v_p(m). For the selected squarefree indices j=1. For other selected indices p^(j−1) divides s<2k−1, so j≤1+log₃(2k−1). Each pair (p,j) determines m uniquely. Among m≤X only O_k(π(X)) such m occur. Deleting them preserves the density.
+- Within squarefree odd indices the conditions of divisibility by a finite set of odd primes are independent in natural density with probabilities 1/(p+1), by the squarefree Euler product. For fixed odd s>1 the indices with m/rad(m)=s are m=s rad(s)r with r squarefree coprime to 2s. Their contribution in the n=2m sequence is 2/[π²s∏_{p|s}(p+1)]. These are disjoint classes. The rational coefficients for moduli 8,16,32 are respectively 1/6, 17/30, 227/280. The limit of the sum, including s=1, is ∏_{p odd}(1+1/(p²−1))=π²/8. The reported D_k tend to 1/4.
+- For the mod-3 proof, the first raw norm has signs +,+,−,− at odd d=1,3,5,7 mod 8. These signs form the quadratic character (−2/d). The other norm has the opposite signs. For m=q^a each quotient of successive raw norms is χ(q) mod 3. If q≡5,7 mod 8 both halves are thus 2 mod 3, giving at least one 2-mod-3 prime from each, necessarily 1 mod 4 and hence 5 mod 12. If q>5, an inherited prime would be q with order 4, hence q divides 5, a contradiction. The broader common-mod-3 classification follows since ∏_{d|m}d^μ(m/d)=q for prime powers and 1 otherwise.
+- For the old exponent 18q theorem the possible inherited prime is q with ord_q(2)=36, forcing q=37 or 109 since Φ₃₆(2)=4033. Direct checks prove the two distinct primes in each exceptional case and their exact orders. At q=5, excluded from the separate 2q^a theorem, 2^10+1=5²×41 supplies just one first-appearance prime.
+
+## Reproduction
+
+Both earlier supplied verification scripts passed. The separate independent_residue_audit.py uses a different computational path. It obtains odd Gaussian powers by multiplication by 2i, evaluates their two norms modulo 3×2^128, and divides each primitive norm from the entries at every proper odd multiple. The exact mod-3 and 128-bit 2-adic predictions matched for all 100,001 odd indices through 200,001. It independently expanded the Gaussian cyclotomic polynomials and verified the complete norms, coprimality, product identity and untruncated 2-adic valuations for every odd m through 511. Direct trial division and least-order enumeration verify the example primes. The log contains the integer counts and decimal densities.
+
+## Attribution and novelty
+
+Grechkoseeva and Alpöge–Katz–Navarro–O'Brien–Tiep prove a primitive prime divisor in each of the two factors for all odd m>5. The displayed condition that both can be chosen specifically 5 mod 12 is a narrower deduction. The norm factorization and two-prime existence should be credited to existing work. No direct statement of the same 2-adic valuation, density formulas, or two-prime residue-5-mod-12 refinement turned up in the primary sources inspected. A search cannot establish historical priority.
+
+- [Grechkoseeva, On primitive prime divisors of the orders of Suzuki–Ree groups, corrected version](https://arxiv.org/html/2504.04729v1)
+- [Alpöge et al., Local systems and Suzuki groups, Theorem 3.4](https://web.math.princeton.edu/~nmk/suz.pdf)
+- [Allombert and Belabas, Practical Aurifeuillian factorization](https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.641/)

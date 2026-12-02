@@ -1,0 +1,19 @@
+1129 3
+1130 5
+1131 4
+1132 3
+1133 5
+1134 9
+1135 6
+1136 4
+1137 3
+1138 10
+1139 4
+1140 2
+1141 6
+1142 8
+1143 5
+1144 4
+1145 4
+1146 7
+1147 >=3 (one identified prime and a coprime 317-digit composite with at least two distinct prime factors)

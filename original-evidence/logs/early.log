@@ -1,0 +1,6 @@
+factor_count 2 exact_minimum 2047 order 11 resolved_orders 1 additional_moduli_tested 0
+factor_count 3 exact_minimum 13421773 order 52 resolved_orders 1 additional_moduli_tested 0
+factor_count 4 exact_minimum 14073748835533 order 92 resolved_orders 1 additional_moduli_tested 0
+factor_count 5 exact_minimum 1376414970248942474729 order 1076 resolved_orders 1 additional_moduli_tested 0
+factor_count 6 exact_minimum 48663264978548104646392577273 order 397 resolved_orders 1 additional_moduli_tested 0
+factor_count 7 exact_minimum 294413417279041274238472403168164964689 order 1572 resolved_orders 8 additional_moduli_tested 13063981

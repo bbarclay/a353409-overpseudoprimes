@@ -1,0 +1,7 @@
+k 10 verified witness with 84 digits and period 26140
+k 11 verified witness with 107 digits and period 4658
+k 12 verified witness with 141 digits and period 26196
+k 13 verified witness with 178 digits and period 4658
+Public 162-digit comparison equals (2^538+1)/5 and is the product of ten order-1076 primes.
+Earliest exponent with >=10 fresh primes is 538. The smallest product occurs at 13070.
+Orders at k=2 to 9 fit p, 4p or 12p. The order at k=10 is 26140 = 4*5*1307.

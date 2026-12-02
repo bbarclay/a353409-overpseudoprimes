@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Smallest base-2 overpseudoprimes with 8, 9 and 10 prime factors (OEIS A353409)"
+authors:
+  - family-names: Barclay
+    given-names: Brandon
+date-released: 2026-12-02
+version: "1.0.0"
+license: MIT
+keywords: [overpseudoprimes, pseudoprimes, OEIS, A353409, number theory]

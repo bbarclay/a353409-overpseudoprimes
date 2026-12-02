@@ -1,0 +1,86 @@
+{
+  "commit_or_tree": "c0d0d14a97902179f07b319d1af6c475737f07f7",
+  "selection": "filenames or paths containing overpseudoprim, Midy or A353409, blobs <= 10 MB",
+  "files": [
+    [
+      "oeis-research/Daniel Suteu/Smallest overpseudoprime to base 2 (A141232) with n distinct prime factors/fermat-over-psp-terms.txt",
+      true,
+      ""
+    ],
+    [
+      "oeis-research/Daniel Suteu/Smallest overpseudoprime to base 2 (A141232) with n distinct prime factors/fermat_overps_simple.pl",
+      true,
+      ""
+    ],
+    [
+      "oeis-research/Daniel Suteu/Smallest overpseudoprime to base 2 (A141232) with n distinct prime factors/fermat_overpsp_base2_smallest.pl",
+      true,
+      ""
+    ],
+    [
+      "oeis-research/Daniel Suteu/Smallest overpseudoprime to base 2 (A141232) with n distinct prime factors/prog.pl",
+      true,
+      ""
+    ],
+    [
+      "oeis-research/Daniel Suteu/Smallest overpseudoprime to base 2 (A141232) with n distinct prime factors/prog.sf",
+      true,
+      ""
+    ],
+    [
+      "oeis-research/Daniel Suteu/Smallest overpseudoprime to base 2 (A141232) with n distinct prime factors/prog_faster.pl",
+      true,
+      ""
+    ],
+    [
+      "oeis-research/Daniel Suteu/Smallest overpseudoprime to base 2 (A141232) with n distinct prime factors/upper-bounds-faster.sf",
+      true,
+      ""
+    ],
+    [
+      "oeis-research/Daniel Suteu/Smallest overpseudoprime to base 2 (A141232) with n distinct prime factors/upper-bounds.sf",
+      true,
+      ""
+    ],
+    [
+      "pseudoprimes/generators/generate_carmichael_overpseudoprimes.pl",
+      true,
+      ""
+    ],
+    [
+      "pseudoprimes/generators/generate_carmichael_overpseudoprimes.sf",
+      true,
+      ""
+    ],
+    [
+      "pseudoprimes/generators/generate_fermat_overpseudoprimes.pl",
+      true,
+      ""
+    ],
+    [
+      "pseudoprimes/generators/generate_fermat_overpseudoprimes_2.pl",
+      true,
+      ""
+    ],
+    [
+      "pseudoprimes/other/overpseudoprimes_carmichael_with_many_factors.txt",
+      true,
+      ""
+    ],
+    [
+      "pseudoprimes/programs/carmichael_overpseudoprimes_cached.pl",
+      true,
+      ""
+    ],
+    [
+      "pseudoprimes/programs/factors_of_2^n-1_overpseudoprimes.pl",
+      true,
+      ""
+    ],
+    [
+      "pseudoprimes/programs/overpseudoprimes_with_n_factors_cached.pl",
+      true,
+      ""
+    ]
+  ]
+}

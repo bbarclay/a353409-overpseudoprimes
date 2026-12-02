@@ -1,0 +1,1 @@
+Verified 524288 full residues (not merely hit bits) against unsigned-128 direct forward modular powers, including known half-order hits in all eight SIMD lanes.

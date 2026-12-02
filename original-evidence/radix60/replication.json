@@ -1,0 +1,37 @@
+{
+  "new_arithmetic": "Montgomery scale 2^60 with exact single quotient",
+  "archived_arithmetic": "Montgomery scale 2^104 with two limb reductions",
+  "identical_small_prime_schedule": true,
+  "all_billion_odd_prime_order_records_checked": 50847533,
+  "prime_order_stream_sha256": "5dedaccab91cb0280f6b2bc41d7f39b1ee1f95711d6b7a24d1eb13dd954bc80a",
+  "relevant_periods": 11432412,
+  "shortlisted_periods": 9575,
+  "ordinary_periods_reproduced": 9574,
+  "ordinary_match_period": 26140,
+  "upper_range_count": 473,
+  "upper_first_multiplier": 2705364197,
+  "upper_last_multiplier": 475519543516,
+  "upper_checked_survivors": 76523096733,
+  "upper_congruence_hits": 18,
+  "upper_prime_hits": [
+    136345794094532497
+  ],
+  "upper_qualifying_prime_hits": [],
+  "upper_ledger_sha256": "3700ddefa88eeeb306daf8a278d813e9847ad8d0d577bcecf7391fa6ce51b15c",
+  "upper_ledger_byte_identical_to_archived": true,
+  "lower_checked_survivors": 438292204,
+  "lower_congruence_hits": 33,
+  "lower_qualifying_prime_hits": [
+    369637,
+    739273,
+    1108909,
+    8131993,
+    12197989,
+    20699617,
+    137134957,
+    1149937597,
+    12770184529
+  ],
+  "all_checked_survivors": 76961388937,
+  "minimum": "220234821729163723760451202150015761392848131842422766258893226606689972831789742141"
+}

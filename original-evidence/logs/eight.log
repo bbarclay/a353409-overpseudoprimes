@@ -1,0 +1,5 @@
+Possible common orders from the smallest prime: 630861
+Orders surviving the initial product bound: 2044
+Search finishes: {'full factorization': 22, 'progression exhausted or requested factor count located': 1885, 'size or primality of remaining integer': 137}
+All orders with a qualifying product: [(369636, (369637, 739273, 1108909, 8131993, 12197989, 20699617, 137134957, 1149937597), 98117433931341406381352476618801951316878459720486433149)]
+Verified exact minimum: 98117433931341406381352476618801951316878459720486433149

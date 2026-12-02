@@ -1,0 +1,26 @@
+Constructed polynomial samples at degree 16384
+Constructed polynomial samples at degree 32768
+Constructed polynomial samples at degree 65536
+Constructed polynomial samples at degree 131072
+Constructed polynomial samples at degree 262144
+Constructed polynomial samples at degree 524288
+Batch 1/16, cumulative gcd 1
+Batch 2/16, cumulative gcd 1
+Batch 3/16, cumulative gcd 1
+Batch 4/16, cumulative gcd 1
+Batch 5/16, cumulative gcd 1
+Batch 6/16, cumulative gcd 1
+Batch 7/16, cumulative gcd 1
+Batch 8/16, cumulative gcd 1
+Batch 9/16, cumulative gcd 1
+Batch 10/16, cumulative gcd 1
+Batch 11/16, cumulative gcd 1
+Batch 12/16, cumulative gcd 1
+Batch 13/16, cumulative gcd 1
+Batch 14/16, cumulative gcd 1
+Batch 15/16, cumulative gcd 1
+Batch 16/16, cumulative gcd 1
+Product modulo residual = 1617772981174942351087642047210266657311682126752230334986528191427310333397934098434134959221200665096819076228955191342086369368341196170246686344983213156759232827189179275612087957748908654915047258546847512078674375403198692118281149020098513790356353850708798690331255480041137160331527082006760468115902774274
+GCD = 1; end of verified progression = 10089118696472577
+Upper bound including known primitive prime = 20
+Elapsed seconds = 832.6

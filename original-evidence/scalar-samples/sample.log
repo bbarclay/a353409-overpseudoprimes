@@ -1,0 +1,7 @@
+category / windows / all modular residues compared / survived sieving / unfiltered negative hits / same raw hits after sieving
+sample 473 47300000 7654409 0 0
+hit 18 4626 724 18 18
+seed 9 9 9 9 9
+Both scanners and the original full-interval ledger agree on all sample subintervals and all 18 hit windows.
+Independent scalar exponentiation agreed on every modular residue, including input candidates eliminated by the small-prime sieve.
+Each of nine prime positive controls was detected independently; sample does not establish exhaustive interval coverage.
