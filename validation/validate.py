@@ -90,18 +90,41 @@ def archived_ranges():
           f"{len(all_hits)} preliminary hits, no prime of order {SCAN_PERIOD}.")
     return rows
 
-def classify_hits(first, last, hits):
+def classify_hits(first, last, hits, *, full_power=False):
     require(hits == sorted(set(hits)), "unordered or duplicate scan hits")
     exact_primes = []
     for p in hits:
         k, remainder = divmod(p - 1, SCAN_PERIOD)
-        require(first <= k <= last and remainder == 0 and pow(2, SCAN_PERIOD // 2, p) == p - 1,
+        exponent, residue = (SCAN_PERIOD, 1) if full_power else (SCAN_PERIOD // 2, p - 1)
+        require(first <= k <= last and remainder == 0 and pow(2, exponent, p) == residue,
                 f"invalid scan hit {p}")
         if isprime(p) and has_order(p, SCAN_PERIOD):
             exact_primes.append(p)
     if first > PREFIX_END:
         require(not exact_primes, f"unexpected exact-order primes: {exact_primes}")
     return exact_primes
+
+def scalar_replay_report():
+    first = SCAN_MIN
+    blocks = tested = hit_count = 0
+    exact_primes = [p for p in TERMS[9][1] if p <= SIEVE_LIMIT]
+    with (ROOT / "validation/runs/2026-12-05-scalar.tsv").open() as file:
+        for row in csv.DictReader(file, delimiter="\t"):
+            a, b = int(row["first_k"]), int(row["last_k"])
+            count = int(row["moduli_after_presieve"])
+            hits = [int(p) for p in row["hit_moduli"].split(",") if p]
+            require(a == first and a <= b <= SCAN_MAX and 0 < count <= b - a + 1,
+                    "invalid scalar replay interval")
+            require(len(hits) == int(row["hits"]), "incorrect scalar replay hit count")
+            exact_primes.extend(classify_hits(a, b, hits, full_power=True))
+            first = b + 1
+            blocks += 1
+            tested += count
+            hit_count += len(hits)
+    require(first == SCAN_MAX + 1 and blocks == 476, "scalar replay report is incomplete")
+    require(tested == 58_322_004_500 and hit_count == 26, "scalar replay totals disagree")
+    require(exact_primes == TERMS[9][1], "scalar replay exact-order primes disagree")
+    print(f"Scalar replay report: {blocks} contiguous blocks, {tested:,} tests, {hit_count} reported hits.")
 
 def quick(run):
     start = perf_counter()
@@ -112,6 +135,7 @@ def quick(run):
         require(hashlib.sha256((ORIGINAL / name).read_bytes()).hexdigest() == expected,
                 f"original evidence differs: {name}")
     archived_ranges()
+    scalar_replay_report()
     run.timing("archived-evidence", perf_counter() - start)
     run.command("witnesses", [sys.executable, str(ROOT / "verify.py")])
     start = perf_counter()

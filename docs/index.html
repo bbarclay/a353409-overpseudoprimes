@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Brandon Barclay's proposed values for OEIS A353409 at 8, 9 and 10, with the computation, evidence and reproduction commands.">
+  <title>A353409 | Base-2 overpseudoprimes</title>
+  <link rel="canonical" href="https://bbarclay.github.io/a353409-overpseudoprimes/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-current="page">OEIS A353409</a>
+    <nav aria-label="Site">
+      <a href="#results">Results</a>
+      <a href="writeup.html">Write-up</a>
+      <a href="#reproduce">Reproduce</a>
+      <a href="https://github.com/bbarclay/a353409-overpseudoprimes">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Brandon Barclay · December 5, 2026</p>
+        <h1>Small base-2<br>overpseudoprimes</h1>
+        <p class="lede">Daniel Suteu had posted upper bounds for eight and nine prime factors. I checked whether either could be lowered. Both survived the search. The ten-factor case gave an 84-digit candidate with a different common order.</p>
+        <div class="actions">
+          <a class="action" href="writeup.html">Read the computation</a>
+          <a href="https://doi.org/10.5281/zenodo.24884025">Cite the Zenodo archive</a>
+        </div>
+      </div>
+      <aside class="status" aria-label="Review status">
+        <strong>Proposed minima for 8, 9 and 10 factors</strong>
+        <p>The factorizations are verified. The minimality argument uses exhaustive computation with internal replications. External replication is pending.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="results" class="band surface">
+    <div class="wrap">
+      <h2>Proposed terms</h2>
+      <p>Each factor of a candidate has the common multiplicative order shown below.</p>
+      <div class="result">
+        <div><div class="term"><var>a</var>(8)</div><small>Order 369636</small></div>
+        <code class="value">98117433931341406381352476618801951316878459720486433149</code>
+      </div>
+      <div class="result">
+        <div><div class="term"><var>a</var>(9)</div><small>Order 369636</small></div>
+        <code class="value">1252977736815195675988249271013258909221812482895905512953752551821</code>
+      </div>
+      <div class="result">
+        <div><div class="term"><var>a</var>(10)</div><small>Order 26140</small></div>
+        <code class="value">220234821729163723760451202150015761392848131842422766258893226606689972831789742141</code>
+      </div>
+      <p class="actions"><a href="writeup.html#results">Prime factors and the 11-factor upper bound</a></p>
+    </div>
+  </section>
+
+  <section id="reproduce" class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Check the arithmetic</h2>
+        <p>From a checkout, install the Python dependency and run the witness checker.</p>
+        <pre tabindex="0"><code>python -m pip install -r validation/requirements.txt
+python verify.py</code></pre>
+        <p>This checks the products, primality and common orders. The PARI/GP quick check also reads the exact ledgers and checks the archived evidence. The full replay tests search completeness.</p>
+        <a href="writeup.html#reproduce">Reproduction commands and scope</a>
+      </div>
+      <div>
+        <h2>Inspect the evidence</h2>
+        <ul class="evidence">
+          <li><a href="https://github.com/bbarclay/a353409-overpseudoprimes/releases/tag/v1.0.0">Versioned GitHub release</a><p>Code, certificates and original archive.</p></li>
+          <li><a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/69972e6e83e33c9bac51e0de7671436f3a79ef31/validation/runs/2026-12-05-scalar.tsv">Follow-up scalar scan ledger</a><p>476 blocks for the exceptional order 369636.</p></li>
+          <li><a href="https://github.com/bbarclay/a353409-overpseudoprimes/issues">Questions and replication reports</a><p>Include the release or commit and the part of the search you checked.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><p>Brandon Barclay · <a href="https://oeis.org/A353409">OEIS entry</a> · <a href="https://doi.org/10.5281/zenodo.24884025">DOI 10.5281/zenodo.24884025</a></p></div></footer>
+</body>
+</html>

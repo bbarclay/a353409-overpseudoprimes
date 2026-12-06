@@ -6,6 +6,7 @@ authors:
     given-names: Brandon
 version: "1.0.0"
 doi: "10.5281/zenodo.24884025"
+url: "https://bbarclay.github.io/a353409-overpseudoprimes/"
 repository-code: "https://github.com/bbarclay/a353409-overpseudoprimes"
 license: MIT
 keywords: [overpseudoprimes, pseudoprimes, OEIS, A353409, number theory]

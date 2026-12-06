@@ -1,5 +1,7 @@
 # Timed validation
 
+The [public computation note](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html#reproduce) explains the proof obligations and links to the evidence for each stage.
+
 Run from the repository root on 64-bit Linux or macOS. The checks use Python 3.10+, SymPy and PARI/GP. Search replay also needs a C++17 compiler with unsigned 128-bit integer support, a C compiler and GMP development files. The ordinary replay uses roughly 1.5 GB of RAM for the independent pair checker and keeps a 407 MB binary stream.
 
 ```bash
@@ -12,7 +14,7 @@ python validation/validate.py full --threads 8 --out /tmp/a353409-full
 
 | Mode | What it checks |
 | --- | --- |
-| `quick` | Candidate and larger witness factorizations, exact orders, saved primality certificates, ledger arithmetic and original archive hashes. It checks that the two archived upper-interval reports agree across all 473 ranges and independently classifies their reported hits. GitHub Actions runs this mode and replays the first upper-interval block. |
+| `quick` | Candidate and larger witness factorizations, exact orders, saved primality certificates, ledger arithmetic and original archive hashes. It checks that the two archived upper-interval reports agree across all 473 ranges and independently classifies their reported hits. Current `main` also checks the follow-up scalar report. GitHub Actions runs this mode and replays the first upper-interval block. |
 | `ordinary` | Regenerates the one-billion prime-order stream, independently checks every prime and order in C++, and rebuilds the three exact survivor lists and terminal ledgers. |
 | `scan` | Recomputes every progression multiplier above the sieve limit for period 369636 in C++, through 475,519,543,516 inclusive. In the upper interval it compares the test count and complete hit list for each block against the archive. `--range` selects one of the 473 archived upper blocks. |
 | `full` | Runs all three checks. This is the end-to-end minimality replay. |
