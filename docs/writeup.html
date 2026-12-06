@@ -98,6 +98,11 @@
       <p>The runs use different start points, presieves and necessary congruences. The original upper interval reports 17 composite hits and the prime 136345794094532497, whose order is 123212. The wider scalar record recovers exactly two primes of order 369636 above the sieve bound. They are the eighth and ninth primes already listed. A separate Metal replay agreed on all 26 preliminary hits, with the final three multipliers also checked directly. The portable C++ scanner reproduces the archived half-power protocol. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/original-evidence/reference/ten/run-evidence/passed_ranges.tsv">Archived upper interval</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/69972e6e83e33c9bac51e0de7671436f3a79ef31/validation/runs/2026-12-05-scalar.tsv">Follow-up scalar replay</a></p>
     </section>
 
+    <section id="conclusion">
+      <h2>Minimality conclusion</h2>
+      <p>Every product at most the candidate must come from a period counted in the search. For each of the three indices, the recorded search leaves one class that attains the candidate and rules out a smaller product in every other class. For ten factors, the separate scan closes order 369636 by exhausting the progression through the exact quotient cutoff. Together these checks give the proposed exact values under the reproduced search. The period restriction then fails at index 10.</p>
+    </section>
+
     <section id="reproduce">
       <h2>Reproduction and limits of the checks</h2>
       <p>Start with the <a href="https://bbarclay.github.io/a353409-overpseudoprimes/#reproduce">project reproduction page</a> or the <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/main/validation/README.md">repository validation guide</a>. Run from the repository root on 64-bit Linux or macOS. Use Python 3.10 or newer, SymPy and PARI/GP for the evidence checks, plus GMP headers and C and C++17 compilers for a replay.</p>
@@ -106,7 +111,7 @@ python verify.py
 python validation/validate.py quick --out /tmp/a353409-quick
 python validation/validate.py full --threads 8 --out /tmp/a353409-full</code></pre>
       <p>The first checker establishes that the three products qualify. The quick evidence check verifies the survivor-record arithmetic, primality certificates, recorded boundaries and hit classifications. Current <code>main</code> checks the follow-up scalar report as well. The CI job runs the quick check and replays the first archived upper block. Search completeness depends on the sieve and full progression replay. Use an empty output directory for a fresh run, then record the revision, compiler, machine and elapsed time.</p>
-      <p class="callout">A useful independent report can be small. If you replay only one stage, say which revision and interval you used and link the output. I welcome questions, corrections and replication reports by <a href="https://github.com/bbarclay/a353409-overpseudoprimes/issues">GitHub issue</a>.</p>
+      <p class="callout">If you check one stage, I’d like to see which revision and interval you used and what you found. Please send questions, corrections or replay output in a <a href="https://github.com/bbarclay/a353409-overpseudoprimes/issues">GitHub issue</a>.</p>
     </section>
 
     <section id="references">
