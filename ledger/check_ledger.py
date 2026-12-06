@@ -1,60 +1,160 @@
 #!/usr/bin/env python3
-"""Verify a minimality ledger for A353409 using integer arithmetic only.
-Usage: python check_ledger.py <k> <ledger file> <survivor list>
-Each ledger line: DISPOSITION L X count p1 ... p_count
-The line asserts: the listed primes are all the primes of exact order L that are <= X.
-This checker verifies everything except that completeness claim, which is what the
-search programs establish (rerun resolve_exact.c / up.c to verify it)."""
+"""Check exact arithmetic and coverage within the supplied survivor ledger."""
+import argparse
+import json
+import subprocess
 import sys
-sys.set_int_max_str_digits(0)
+from collections import Counter
+from functools import lru_cache
 from math import prod
-from sympy import isprime, primefactors, divisors, mobius, integer_nthroot
-VALUES={8:98117433931341406381352476618801951316878459720486433149,
- 9:1252977736815195675988249271013258909221812482895905512953752551821,
- 10:220234821729163723760451202150015761392848131842422766258893226606689972831789742141}
-k=int(sys.argv[1]); N=VALUES[k]
-B,_=integer_nthroot(N,k); assert B**k<=N<(B+1)**k
-def phi2(L):
-    num=den=1
-    for d in divisors(L):
-        mu=mobius(L//d)
-        if mu==1: num*=2**d-1
-        elif mu==-1: den*=2**d-1
-    return num//den
-def exact_order(p,L,pf): return pow(2,L,p)==1 and all(pow(2,L//q,p)!=1 for q in pf)
-surv={int(l.split()[0]) for l in open(sys.argv[3])}
-seen=set(); counts={}; winners=[]
-for line in open(sys.argv[2]):
-    a=line.split(); disp=a[0]; L,X,c=int(a[1]),int(a[2]),int(a[3]); ps=list(map(int,a[4:]))
-    assert L not in seen and L in surv, f"period {L} duplicated or not a survivor"; seen.add(L)
-    assert len(ps)==c==len(set(ps)) and ps==sorted(ps)
-    pf=primefactors(L)
-    assert all(isprime(p) and exact_order(p,L,pf) for p in ps), f"bad prime at {L}"
-    K=prod(ps); r=k-c
-    if disp=="ELIM_BOUND":
-        assert r>=0 and all(p<=X for p in ps) and K*(X+1)**r>N, L
-    elif disp=="ELIM_COFACTOR":
-        C=phi2(L)
-        for p in ps: assert C%p==0; C//=p
-        q=max(pf)
-        while C%q==0: C//=q
-        assert r>=1 and all(p<=X for p in ps) and C<(X+1)**r, L
-    elif disp=="FACTORED":
-        C=phi2(L)
-        for p in ps: assert C%p==0; C//=p
-        q=max(pf)
-        while C%q==0: C//=q
-        assert C==1, f"Phi_{L}(2) not completely factored by listed primes"
-        assert c<k or prod(ps[:k])>N, L
-    elif disp=="SCAN":
-        assert r==1 and all(p<=X for p in ps) and K*(X+1)>N, L
-    elif disp=="FULL":
-        assert c==k and X==ps[-1]
-        if K==N: winners.append(L)
-        else: assert K>N, f"SMALLER VALUE FOUND at period {L}"
-    else: raise SystemExit("unknown disposition "+disp)
-    counts[disp]=counts.get(disp,0)+1
-assert seen==surv, f"{len(surv-seen)} survivors have no ledger line"
-assert len(winners)==1
-print(f"a({k}): cutoff {B}; {len(surv)} surviving periods, each with exactly one terminal record: {counts}")
-print(f"a({k}) = {N}; unique period attaining it: {winners[0]}.  LEDGER OK")
+from pathlib import Path
+
+from sympy import divisors, integer_nthroot, isprime, mobius, primefactors
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from verify import TERMS, VALUES
+
+HERE = Path(__file__).resolve().parent
+SIEVE_LIMIT = 10**9
+SCAN_PERIOD = 369636
+LIMIT64 = 1 << 64
+COUNTS = {
+    8: dict(ELIM_BOUND=64, ELIM_COFACTOR=16, FACTORED=6, FULL=1),
+    9: dict(ELIM_BOUND=95, ELIM_COFACTOR=28, FACTORED=6, FULL=1),
+    10: dict(ELIM_BOUND=9422, ELIM_COFACTOR=198, FACTORED=6, SCAN=1, FULL=1),
+}
+
+def require(condition, detail):
+    if not condition:
+        raise ValueError(detail)
+
+@lru_cache(maxsize=None)
+def order_factors(period):
+    return tuple(map(int, primefactors(period)))
+
+def has_order(p, period):
+    return pow(2, period, p) == 1 and all(
+        pow(2, period // q, p) != 1 for q in order_factors(period)
+    )
+
+def cofactor(period, primes):
+    numerator = denominator = 1
+    for divisor in divisors(period):
+        mu = mobius(period // divisor)
+        if mu == 1:
+            numerator *= (1 << divisor) - 1
+        elif mu == -1:
+            denominator *= (1 << divisor) - 1
+    value, remainder = divmod(numerator, denominator)
+    require(remainder == 0, f"nonintegral cyclotomic value at {period}")
+    for p in primes:
+        value, remainder = divmod(value, p)
+        require(remainder == 0, f"claimed prime {p} does not divide Phi_{period}(2)")
+        while value % p == 0:
+            value //= p
+    # A nonprimitive prime divisor of Phi_period(2) divides period.
+    for q in order_factors(period):
+        while value % q == 0:
+            value //= q
+    return value
+
+def prove_large_primes(primes, gp):
+    if not primes:
+        return
+    certificates = json.loads((HERE / "primecerts.json").read_text())
+    selected = []
+    for p in sorted(primes):
+        certificate = certificates[str(p)]
+        require(isinstance(certificate, list) and certificate[0][0] == p,
+                f"certificate does not name {p}")
+        selected.append(certificate)
+    data = json.dumps(selected, separators=(",", ":"))
+    # Embedded values are JSON arrays and integers parsed from repository data.
+    require(all(ch in "[]0123456789,-" for ch in data), "invalid PARI certificate encoding")
+    output = subprocess.run(
+        [gp, "-fq"], input=f"v={data};\nif(vecmin(apply(primecertisvalid,v)),print(\"CERTIFICATES OK\"));\n",
+        text=True, capture_output=True, check=True,
+    )
+    require(output.stdout.strip() == "CERTIFICATES OK" and not output.stderr,
+            f"PARI primality certificate check failed: {output.stderr.strip()}")
+
+def read_survivors(path, k, target, cutoff):
+    survivors = {}
+    for line in path.read_text().splitlines():
+        period, count, *primes = map(int, line.split())
+        require(period > 1 and period not in survivors, f"invalid or duplicate survivor {period}")
+        require(0 < count == len(primes) <= k and primes == sorted(set(primes))
+                and primes[0] <= cutoff and primes[-1] <= SIEVE_LIMIT,
+                f"invalid sieve prefix at {period}")
+        stride = period if period % 2 == 0 else 2 * period
+        first = (SIEVE_LIMIT + stride - 1) // stride
+        lower = prod(primes) * prod(stride * (first + i) + 1 for i in range(k - count))
+        require(lower <= target, f"survivor {period} should have been eliminated")
+        survivors[period] = primes
+    return survivors
+
+def check(k, ledger, survivor_file, gp):
+    target = VALUES[k]
+    cutoff = int(integer_nthroot(target, k)[0])
+    require(cutoff**k <= target < (cutoff + 1)**k, "incorrect root cutoff")
+    survivors = read_survivors(survivor_file, k, target, cutoff)
+    counts = Counter()
+    large_primes = set()
+    winners = []
+    seen = set()
+    for line in ledger.read_text().splitlines():
+        disposition, *fields = line.split()
+        period, ceiling, count, *primes = map(int, fields)
+        require(period in survivors and period not in seen, f"unexpected or duplicate period {period}")
+        seen.add(period)
+        require(count == len(primes) and primes == sorted(set(primes)),
+                f"wrong prime count or ordering at {period}")
+        require(primes[:len(survivors[period])] == survivors[period],
+                f"ledger and sieve disagree at {period}")
+        for p in primes:
+            require(p > 2 and has_order(p, period), f"wrong order for {p} at {period}")
+            if p < LIMIT64:
+                require(isprime(p), f"composite {p} at {period}")
+            else:
+                large_primes.add(p)
+        remaining = k - count
+        known = prod(primes)
+        require(disposition == "FACTORED" or (primes[-1] <= ceiling and ceiling >= 1),
+                f"prime above recorded ceiling at {period}")
+        if disposition == "ELIM_BOUND":
+            require(remaining >= 0 and known * (ceiling + 1)**remaining > target, line)
+        elif disposition == "ELIM_COFACTOR":
+            require(remaining > 0 and cofactor(period, primes) < (ceiling + 1)**remaining, line)
+        elif disposition == "FACTORED":
+            require(ceiling == 0 and cofactor(period, primes) == 1, line)
+            require(count < k or prod(primes[:k]) > target, line)
+        elif disposition == "SCAN":
+            require(k == 10 and period == SCAN_PERIOD and remaining == 1
+                    and ceiling == target // known and primes == TERMS[9][1], line)
+        elif disposition == "FULL":
+            require(count == k and ceiling == primes[-1] and known >= target, line)
+            if known == target:
+                winners.append((period, primes))
+        else:
+            raise ValueError(f"unknown disposition {disposition}")
+        counts[disposition] += 1
+    require(seen == survivors.keys(), "some survivors have no terminal record")
+    require(counts == COUNTS[k], f"unexpected disposition counts: {counts}")
+    require(winners == [TERMS[k]], "unexpected winning factorization")
+    prove_large_primes(large_primes, gp)
+    print(f"a({k}) ledger OK. Cutoff {cutoff:,}, {len(seen):,} survivors, {dict(counts)}")
+    print(f"  Winning period {winners[0][0]:,}. Checked {len(large_primes)} large prime certificates.")
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("k", type=int, choices=VALUES)
+    parser.add_argument("ledger", type=Path, nargs="?")
+    parser.add_argument("survivors", type=Path, nargs="?")
+    parser.add_argument("--gp", default="gp")
+    args = parser.parse_args()
+    check(args.k, args.ledger or HERE / f"ledger_a{args.k}.txt",
+          args.survivors or HERE / f"surv{args.k}.txt", args.gp)
+
+if __name__ == "__main__":
+    main()

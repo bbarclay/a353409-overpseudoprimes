@@ -1,7 +1,8 @@
 # Prepare resolver input: for each surviving period, its prime factors and (when phi(L) <= 6000)
 # the cofactor of Phi_L(2) after removing the known primes of order L and the intrinsic prime.
 import sys, json
-sys.set_int_max_str_digits(0)
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(0)
 from sympy import totient, divisors, mobius, primefactors
 k=int(sys.argv[1]); certs=set(map(int,json.load(open("certificates.json"))))
 SCAN={10:{369636}}.get(k,set())

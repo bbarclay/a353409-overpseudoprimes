@@ -1,0 +1,24 @@
+name: A353409 validation
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pari-gp
+      - run: python -m pip install -r validation/requirements.txt
+      - run: python validation/validate.py quick --out "$RUNNER_TEMP/a353409"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-logs
+          path: ${{ runner.temp }}/a353409/

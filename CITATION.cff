@@ -4,7 +4,7 @@ title: "Smallest base-2 overpseudoprimes with 8, 9 and 10 prime factors (OEIS A3
 authors:
   - family-names: Barclay
     given-names: Brandon
-date-released: 2026-12-02
 version: "1.0.0"
+repository-code: "https://github.com/bbarclay/a353409-overpseudoprimes"
 license: MIT
 keywords: [overpseudoprimes, pseudoprimes, OEIS, A353409, number theory]

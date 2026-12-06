@@ -15,19 +15,23 @@ VALUES = {
  9: 1252977736815195675988249271013258909221812482895905512953752551821,
  10: 220234821729163723760451202150015761392848131842422766258893226606689972831789742141,
 }
-ok = True
-for k, (L, ps) in TERMS.items():
-    n = prod(ps)
-    checks = {
-        "product matches": n == VALUES[k],
-        "k distinct primes": len(set(ps)) == k and all(isprime(p) for p in ps),
-        "every prime has order of 2 equal to L": all(n_order(2, p) == L for p in ps),
-        "2^(n-1) = 1 mod n": pow(2, n - 1, n) == 1,
-        "2^L = 1 mod n, so every divisor > 1 has order L": pow(2, L, n) == 1,
-    }
-    for name, v in checks.items():
-        ok &= v
-        print(f"a({k})  {'PASS' if v else 'FAIL'}  {name}")
-    print(f"a({k}) = {n}  ({len(str(n))} digits, period {L})\n")
-print("ALL CHECKS PASSED" if ok else "SOME CHECKS FAILED")
-raise SystemExit(0 if ok else 1)
+def main():
+    ok = True
+    for k, (L, ps) in TERMS.items():
+        n = prod(ps)
+        checks = {
+            "product matches": n == VALUES[k],
+            "k distinct primes": len(set(ps)) == k and all(isprime(p) for p in ps),
+            "every prime has order of 2 equal to L": all(n_order(2, p) == L for p in ps),
+            "2^(n-1) = 1 mod n": pow(2, n - 1, n) == 1,
+            "2^L = 1 mod n, so every divisor > 1 has order L": pow(2, L, n) == 1,
+        }
+        for name, v in checks.items():
+            ok &= v
+            print(f"a({k})  {'PASS' if v else 'FAIL'}  {name}")
+        print(f"a({k}) = {n}  ({len(str(n))} digits, period {L})\n")
+    print("ALL CHECKS PASSED" if ok else "SOME CHECKS FAILED")
+    return 0 if ok else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

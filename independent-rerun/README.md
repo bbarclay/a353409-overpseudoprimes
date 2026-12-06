@@ -19,6 +19,6 @@ Outputs from the actual runs are in `outputs/`:
 
 - `survivors.txt`: the 9,628 periods that survive the n = 10 lower bound.
 - `res.out`, `res8.out`, `res9.out`: resolver results. Only period 26140 reaches ten primes within the bound; only 369636 reaches eight and nine.
-- `upA*.out`, `upB*.out`: the 369636 scan. 16 hits in total: 15 composite, and the prime 136345794094532497, whose period is 123212.
+- `upA*.out` and `upB*.out` preserve 16 preliminary hits and only two explicit completion ranges. The complete interval record, including endpoints and all 18 hits under the original half-power test, is in [the original evidence](../original-evidence/reference/ten/run-evidence/passed_ranges.tsv). The two implementations use different small-prime sieves and test different necessary congruences, so their composite hit lists can differ. Both record the prime 136345794094532497, of order 123212.
 
 Periods the resolver leaves to complete factorizations: 397, 828 and 2388 have only nine primes each; 1076, 1228 and 1572 have minima far above a(10).

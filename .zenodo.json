@@ -1,9 +1,19 @@
 {
   "title": "Smallest base-2 overpseudoprimes with 8, 9 and 10 prime factors (OEIS A353409): values, code and evidence",
-  "upload_type": "dataset",
-  "description": "Proposed exact values of OEIS A353409 for n = 8, 9, 10 with a computational proof of minimality, an independent second implementation, and the evidence archive. Includes a counterexample at n = 10 to the conjectural restriction of periods to p, 4p, 12p.",
-  "creators": [{"name": "Barclay, Brandon"}],
-  "keywords": ["overpseudoprimes", "pseudoprimes", "OEIS A353409", "number theory", "Mersenne numbers"],
+  "upload_type": "software",
+  "description": "Proposed exact values of OEIS A353409 for n = 8, 9 and 10, with a reproducible computational minimality argument, exact ledgers, primality certificates and timed validation code. The code is MIT licensed. Original text and data are CC BY 4.0, with third-party attribution and license terms documented in the repository.",
+  "creators": [
+    {
+      "name": "Barclay, Brandon"
+    }
+  ],
+  "keywords": [
+    "overpseudoprimes",
+    "pseudoprimes",
+    "OEIS A353409",
+    "number theory",
+    "Mersenne numbers"
+  ],
   "license": "MIT",
   "version": "1.0.0"
 }
