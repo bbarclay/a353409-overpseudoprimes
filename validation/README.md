@@ -25,6 +25,10 @@ The decisive interval is expensive. The archived upper interval alone has about 
 
 The quick check assesses the recorded evidence. Establishing that no eligible prime was missed requires replaying the searches. Reports from this project are internal replications. An external rerun should start with an empty output directory and record the machine and compiler alongside the timing log.
 
+## December 5, 2026 replay
+
+The [fresh scalar replay](runs/2026-12-05-scalar.tsv) records 476 contiguous blocks from multiplier 2,706 through 475,519,543,516 using `independent-rerun/up.c`. The CPU and a separate Metal implementation agreed on all 26 preliminary hits across that wider interval. Direct classification recovered the two already known primes of exact order above the one-billion sieve limit and found no tenth prime. The Metal scan and its separate final three scalar tests took about 7 minutes 45 seconds on the M2 Max. The interrupted CPU replay resumed from completed blocks, so it supplies coverage and hit evidence without an uninterrupted total wall time.
+
 ## Certificate data
 
 `ledger/certificates.json` records the six complete factorizations used in the exact ledgers. The older file counts 84 factor entries across the six products, including repeated entries across different products. `ledger/primecerts.json` holds standalone PARI ECPP certificates for every distinct factor above the 64-bit range used by those factorizations or by the larger witnesses. It was generated with PARI/GP 2.17.4 and checked using `primecertisvalid`. The verifier binds each certificate to the integer it names. Factors below 2^64 use deterministic primality checks.
