@@ -35,7 +35,7 @@ The [validation guide](validation/README.md) lists dependencies for a full repla
 
 For each order of 2, the smallest possible qualifying product uses the smallest primes of that order. The sieve and integer bounds leave 87, 130 and 9,628 order classes to resolve for 8, 9 and 10 factors, respectively. The [computation note](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html#method) explains the reduction and accounts for every survivor.
 
-The case I would start with as a referee is **order 369636**, which has nine qualifying primes below the ten-factor cutoff. The [exceptional scan](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html#scan) gives the candidate interval, the two scan protocols and links to the reports. The [exact ledgers and certificates](ledger/README.md) account for the other surviving classes.
+The case I would start with as a referee is **order 369636**, where the product of nine known primes sets the search limit for a possible tenth. The [exceptional scan](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html#scan) gives the candidate interval, the two scan protocols and links to the reports. The [exact ledgers and certificates](ledger/README.md) account for the other surviving classes.
 
 ## Cite or get in touch
 
