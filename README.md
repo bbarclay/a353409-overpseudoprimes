@@ -37,6 +37,8 @@ For each order of 2, the smallest possible qualifying product uses the smallest 
 
 The case I would start with as a referee is **order 369636**, where the product of nine known primes sets the search limit for a possible tenth. The [exceptional scan](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html#scan) gives the candidate interval, the two scan protocols and links to the reports. The [exact ledgers and certificates](ledger/README.md) account for the other surviving classes.
 
+The [Lean checks](formal/README.md) verify the witness prime factors and orders, the reduction to the search, and the recorded exceptional interval and hits. The formal minimality implication treats search completeness as a premise.
+
 ## Cite or get in touch
 
 Use [Zenodo DOI 10.5281/zenodo.24884025](https://doi.org/10.5281/zenodo.24884025) for release v1.0.0. Cite a commit when referring to follow-up evidence on `main`. The [citation file](CITATION.cff) contains the bibliographic metadata.
