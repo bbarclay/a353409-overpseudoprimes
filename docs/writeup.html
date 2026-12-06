@@ -29,7 +29,7 @@
       <p class="kicker">Computational note</p>
       <h1>Proposed minima for the base-2 overpseudoprime sequence A353409</h1>
       <p>Brandon Barclay · December 5, 2026</p>
-      <p class="lede">Daniel Suteu’s published upper bounds for eight and nine distinct prime factors survived my search for smaller examples. For ten factors the search gives an 84-digit candidate with common order 26140. This note gives the minimality argument and identifies which parts a reader can check from the recorded evidence.</p>
+      <p class="lede">Daniel Suteu’s published upper bounds for eight and nine distinct prime factors survived my search for smaller examples. For ten factors I found an 84-digit candidate that improves Suteu’s earlier 162-digit upper bound. This note gives the minimality argument and identifies which parts a reader can check from the recorded evidence.</p>
       <p class="callout">The values are proposed exact terms. The witnesses and recorded computations have been checked within the project. An external replication is pending.</p>
       <p><a href="https://bbarclay.github.io/a353409-overpseudoprimes/">Project site</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/releases/tag/v1.0.0">Evidence release v1.0.0</a> · <a href="https://doi.org/10.5281/zenodo.24884025">Zenodo DOI</a></p>
       <nav class="sections" aria-label="Contents">
@@ -55,7 +55,9 @@
       <p>The ten-factor value uses the following primes, all of order 26140.</p>
       <p class="mono-list"><code>26141, 182981, 392101, 12494921, 40778401, 105971561, 725724821, 102145892581, 1062982786321, 27598640440321</code></p>
       <p>To certify order <var>L</var> at a prime <var>p</var>, check 2<sup><var>L</var></sup> ≡ 1 modulo <var>p</var> and 2<sup><var>L</var>/<var>q</var></sup> ≠ 1 modulo <var>p</var> for each prime <var>q</var> dividing <var>L</var>. These checks and the products are available in the <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/verify.py">witness verifier</a>.</p>
-      <p>The period 26140 = 4 × 5 × 1307 is outside the forms <var>p</var>, 4<var>p</var> and 12<var>p</var>, with <var>p</var> prime. The consequence for the conjecture recorded in Suteu’s 2022 code follows from minimality at index 10. His later program uses the unrestricted order-class search. The ten witness primes had already appeared in the Mers Project tables. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/original-evidence/AUDIT.md#public-record-and-the-conjecture">Prior work and source links</a></p>
+      <h3 id="suteu-bound">Suteu’s earlier bound and conjecture</h3>
+      <p>Daniel Suteu recorded the 162-digit upper bound (2<sup>538</sup> + 1)/5 for <var>a</var>(10) in his 2022 search log. It is a product of ten distinct primes of common order 1076. His bound is about 8.17 × 10<sup>77</sup> times as large as the 84-digit candidate above. The verified factorization gives the tighter upper bound. The ten prime factors of the candidate were already listed in the Mers Project tables. <a href="https://github.com/trizen/experimental-projects/blob/375c48c0ee35c88a4f8c7632d161ad4fcd0582ec/pseudoprimes/programs/overpseudoprimes_with_n_factors_cached.pl#L89-L95">Suteu’s 2022 search log</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/original-evidence/arithmetic/verify_claims.py">Arithmetic verification</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/original-evidence/AUDIT.md#public-record-and-the-conjecture">Factor-table provenance</a></p>
+      <p>Suteu’s earlier code conjectured that the common order of a minimum had the form <var>p</var>, 4<var>p</var> or 12<var>p</var> for a prime <var>p</var>. The 84-digit candidate has common order 26140 = 4 × 5 × 1307. Both 26140 and its quarter are composite, and 12 does not divide it. If the computational minimality argument is confirmed, <var>a</var>(10) gives a counterexample to the conjecture. Suteu’s later OEIS program searches unrestricted orders. <a href="https://github.com/trizen/experimental-projects/blob/41655300f676c8f89ad75e72e7a3000162e4ea99/oeis-research/Daniel%20Suteu/Smallest%20overpseudoprime%20to%20base%202%20%28A141232%29%20with%20n%20distinct%20prime%20factors/upper-bounds.sf#L38-L47">Early conjecture and filter</a> · <a href="https://oeis.org/A353409/a353409.pl.txt">Later OEIS program</a></p>
       <h3>Eleven factors</h3>
       <p>A verified product of eleven distinct primes of order 10628204 gives this upper bound for <var>a</var>(11).</p>
       <code class="value">1980367255268696023890985170477036376010196497174340597352921327107076744239219022325550919892580126159029</code>
@@ -102,7 +104,7 @@
 
     <section id="conclusion">
       <h2>Minimality conclusion</h2>
-      <p>Every qualifying product at most the candidate must come from a period counted in the search. At each index, one surviving class has its first <var>k</var> primes multiply to the candidate, while the other classes are excluded. For ten factors, the separate scan closes order 369636 by exhausting the progression through the exact quotient cutoff. Together these checks give the proposed exact values under the reproduced search. The period restriction then fails at index 10.</p>
+      <p>Every qualifying product at most the candidate must come from a period counted in the search. At each index, one surviving class has its first <var>k</var> primes multiply to the candidate, while the other classes are excluded. For ten factors, the separate scan closes order 369636 by exhausting the progression through the exact quotient cutoff. Together these checks support the proposed exact values.</p>
     </section>
 
     <section id="reproduce">
