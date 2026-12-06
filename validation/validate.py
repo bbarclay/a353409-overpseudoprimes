@@ -126,6 +126,41 @@ def scalar_replay_report():
     require(exact_primes == TERMS[9][1], "scalar replay exact-order primes disagree")
     print(f"Scalar replay report: {blocks} contiguous blocks, {tested:,} tests, {hit_count} reported hits.")
 
+
+def scan_prefix():
+    return [(a, min(PREFIX_END, a + 999_999_999), None, None)
+            for a in range(SCAN_MIN, PREFIX_END + 1, 1_000_000_000)]
+
+def portable_replay_report(upper):
+    first = SCAN_MIN
+    tested = hit_count = 0
+    exact_primes = [p for p in TERMS[9][1] if p <= SIEVE_LIMIT]
+    expected_rows = scan_prefix() + upper
+    with (ROOT / "validation/runs/2026-12-05-portable.tsv").open() as file:
+        rows = csv.DictReader(file, delimiter="\t")
+        for row, (expected_a, expected_b, archived_count, archived_hits) in zip(
+            rows, expected_rows, strict=True,
+        ):
+            a, b = int(row["first_k"]), int(row["last_k"])
+            count = int(row["moduli_after_presieve"])
+            hits = [int(p) for p in row["hit_moduli"].split(",") if p]
+            require((a, b) == (expected_a, expected_b) and a == first
+                    and 0 < count <= b - a + 1, "invalid portable replay interval")
+            require(len(hits) == int(row["hits"]), "incorrect portable replay hit count")
+            if archived_count is not None:
+                require(count == archived_count and hits == archived_hits,
+                        f"portable report differs from archive on {a}..{b}")
+            exact_primes.extend(classify_hits(a, b, hits))
+            first = b + 1
+            tested += count
+            hit_count += len(hits)
+    require(first == SCAN_MAX + 1, "portable replay report is incomplete")
+    require(tested == 76_961_388_516 and hit_count == 43, "portable replay totals disagree")
+    require(exact_primes == TERMS[9][1], "portable replay exact-order primes disagree")
+    print(f"Portable replay report: {len(expected_rows)} contiguous blocks, "
+          f"{tested:,} tests, {hit_count} reported hits.")
+
+
 def quick(run):
     start = perf_counter()
     require(hashlib.sha256((ORIGINAL / "doubling_sequence_verification_evidence.zip").read_bytes()).hexdigest()
@@ -134,7 +169,7 @@ def quick(run):
         expected, name = line.split(maxsplit=1)
         require(hashlib.sha256((ORIGINAL / name).read_bytes()).hexdigest() == expected,
                 f"original evidence differs: {name}")
-    archived_ranges()
+    portable_replay_report(archived_ranges())
     scalar_replay_report()
     run.timing("archived-evidence", perf_counter() - start)
     run.command("witnesses", [sys.executable, str(ROOT / "verify.py")])
@@ -197,14 +232,12 @@ def scan(run, threads, selection):
     code_hash = hashlib.sha256((ROOT / "validation/scan.cpp").read_bytes()).hexdigest()
     checkpoint = run.out / f"scan-{code_hash[:12]}-{binary_hash[:12]}"
     checkpoint.mkdir(exist_ok=True)
-    prefix = [(a, min(PREFIX_END, a + 999_999_999), None, None)
-              for a in range(SCAN_MIN, PREFIX_END + 1, 1_000_000_000)]
     upper = archived_ranges()
     if selection:
         require(1 <= selection <= len(upper), "choose an archived range from 1 to 473")
         intervals = [upper[selection - 1]]
     else:
-        intervals = prefix + upper
+        intervals = scan_prefix() + upper
 
     exact_primes = []
     for a, b, count, expected_hits in intervals:

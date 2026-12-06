@@ -14,7 +14,7 @@ python validation/validate.py full --threads 8 --out /tmp/a353409-full
 
 | Mode | What it checks |
 | --- | --- |
-| `quick` | Candidate and larger witness factorizations, exact orders, saved primality certificates, ledger arithmetic and original archive hashes. It checks that the two archived upper-interval reports agree across all 473 ranges and independently classifies their reported hits. Current `main` also checks the follow-up scalar report. GitHub Actions runs this mode and replays the first upper-interval block. |
+| `quick` | Candidate and larger witness factorizations, exact orders, saved primality certificates, ledger arithmetic and original archive hashes. It checks that the two archived upper-interval reports agree across all 473 ranges and independently classifies their reported hits. It also verifies coverage and classifies the hits in both follow-up reports. GitHub Actions runs this mode and replays the first upper-interval block. |
 | `ordinary` | Regenerates the one-billion prime-order stream, independently checks every prime and order in C++, and rebuilds the three exact survivor lists and terminal ledgers. |
 | `scan` | Recomputes every progression multiplier above the sieve limit for period 369636 in C++, through 475,519,543,516 inclusive. In the upper interval it compares the test count and complete hit list for each block against the archive. `--range` selects one of the 473 archived upper blocks. |
 | `full` | Runs all three checks. This is the end-to-end minimality replay. |
@@ -27,9 +27,11 @@ The decisive interval is expensive. The archived upper interval alone has about 
 
 The quick check assesses the recorded evidence. Establishing that no eligible prime was missed requires replaying the searches. Reports from this project are internal replications. An external rerun should start with an empty output directory and record the machine and compiler alongside the timing log.
 
-## December 5, 2026 replay
+## December 5, 2026 replays
 
 The [fresh scalar replay](runs/2026-12-05-scalar.tsv) records 476 contiguous blocks from multiplier 2,706 through 475,519,543,516 using `independent-rerun/up.c`. The CPU and a separate Metal implementation agreed on all 26 preliminary hits across that wider interval. Direct classification recovered the two already known primes of exact order above the one-billion sieve limit and found no tenth prime. The Metal scan and its separate final three scalar tests took about 7 minutes 45 seconds on the M2 Max. The interrupted CPU replay resumed from completed blocks, so it supplies coverage and hit evidence without an uninterrupted total wall time.
+
+The [portable C++ replay](runs/2026-12-05-portable.tsv) uses the half-power test and presieves through 32768. The replay covered all 475,519,540,811 multipliers in 476 contiguous blocks, with 76,961,388,516 post-sieve tests and 43 preliminary hits. Its last 473 blocks matched the archived post-sieve counts and hit lists. The same two exact-order primes were recovered above the one-billion sieve limit, completing the nine-prime list. The fresh run took 19 minutes 31 seconds of wall time on an Apple M2 Max using Apple Clang 21.0.0 and ten threads. Every block has its scanner-reported duration in the replay record.
 
 ## Certificate data
 

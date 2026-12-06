@@ -31,7 +31,7 @@ python validation/validate.py quick --out /tmp/a353409-quick
 
 The [validation guide](validation/README.md) lists dependencies for a full replay and explains what each command checks. [GitHub Actions](https://github.com/bbarclay/a353409-overpseudoprimes/actions/workflows/validation.yml) runs the quick check, replays one block of the upper scan and verifies the Lean proofs.
 
-The [referee guide](validation/REFEREE.md) gives the review order, exact cutoffs and replay commands.
+The [referee guide](validation/REFEREE.md) gives the review order, exact cutoffs and replay commands. The [portable C++ replay](validation/runs/2026-12-05-portable.tsv) covers all 476 exceptional blocks and finds only the two already known primes of order 369636 above the one-billion sieve limit.
 
 ## Where to look first
 
