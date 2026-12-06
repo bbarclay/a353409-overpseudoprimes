@@ -56,5 +56,5 @@ jobs:
         working-directory: mathlib
         run: |
           lake exe cache get Mathlib/Data/List/Sublists.lean Mathlib/Data/Nat/GCD/BigOperators.lean Mathlib/Data/Nat/Squarefree.lean Mathlib/Data/ZMod/Basic.lean Mathlib/FieldTheory/Finite/Basic.lean Mathlib/GroupTheory/OrderOfElement.lean Mathlib/Tactic.lean Mathlib/Tactic/Primality/Lucas.lean
-          lake env lean --wfail "$RUNNER_TEMP/CheckA353409.lean"
-          lake env lean --wfail "$RUNNER_TEMP/CheckLedger.lean"
+          lake env lean -DwarningAsError=true "$RUNNER_TEMP/CheckA353409.lean"
+          lake env lean -DwarningAsError=true "$RUNNER_TEMP/CheckLedger.lean"
