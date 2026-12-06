@@ -4,6 +4,8 @@ Proposed exact values for three terms of [OEIS A353409](https://oeis.org/A353409
 
 **Status.** Proposed exact values supported by internally replicated searches. Independent external replication is pending. The quick validation checks the witnesses, exact ledger arithmetic, primality certificates and archived scan reports. The full validation recomputes the searches.
 
+The versioned evidence is available as [GitHub release v1.0.0](https://github.com/bbarclay/a353409-overpseudoprimes/releases/tag/v1.0.0) and in the [Zenodo archive](https://doi.org/10.5281/zenodo.24884025).
+
 ## Results
 
 | n | a(n) | Digits | Period |
