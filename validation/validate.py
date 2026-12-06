@@ -117,14 +117,14 @@ def quick(run):
     start = perf_counter()
     data = json.loads((LEDGER / "certificates.json").read_text())
     primes = {int(p) for row in data.values() for p in row["factors"]}
-    larger = json.loads((ORIGINAL / "arithmetic/larger_witnesses.json").read_text())
-    for k in (11, 12, 13):
-        record = larger[str(k)]
-        factors = list(map(int, record["primes"]))
-        period = int(record["order"])
-        require(len(factors) == len(set(factors)) == k and prod(factors) == int(record["product"])
-                and all(has_order(p, period) for p in factors), f"bad upper-bound witness for {k}")
-        primes.update(factors)
+    for path in (ORIGINAL / "arithmetic/larger_witnesses.json",
+                 ROOT / "validation/additional-witnesses.json"):
+        for k, record in json.loads(path.read_text()).items():
+            factors = list(map(int, record["primes"]))
+            period = int(record["order"])
+            require(len(factors) == len(set(factors)) == int(k) and prod(factors) == int(record["product"])
+                    and all(has_order(p, period) for p in factors), f"bad upper-bound witness for {k}")
+            primes.update(factors)
     require(all(isprime(p) for p in primes if p < LIMIT64), "a small factor is composite")
     prove_large_primes({p for p in primes if p >= LIMIT64}, run.gp)
     run.timing("factor-certificates-and-larger-witnesses", perf_counter() - start)

@@ -27,7 +27,7 @@ This confirms the candidate factorizations, primality, exact periods and overpse
 
 ## Upper bounds for n = 11, 12, 13
 
-Valid overpseudoprimes with 11, 12 and 13 prime factors (107, 141 and 178 digits; periods 4658, 26196, 4658) are listed with their factors in `original-evidence/arithmetic/larger_witnesses.json`. They are upper bounds only and are not claimed to be minimal.
+The archived [11-, 12- and 13-factor witnesses](original-evidence/arithmetic/larger_witnesses.json) have 107, 141 and 178 digits. The [106-digit witness of order 10628204](validation/additional-witnesses.json) from the local OEIS submission draft improves the 11-factor upper bound by a factor of about 48.16. The quick validation checks both sets of witnesses. Minimality remains open for these three indices.
 
 ## Why these are minimal
 
@@ -57,6 +57,8 @@ Counts of periods examined: 630,861 for n = 8; 1,330,286 for n = 9; 11,432,412 f
 - **Prime proofs.** The archived exact resolver uses deterministic Miller–Rabin in its supported machine-word interval. The checker verifies the larger factors with saved PARI ECPP certificates. The proof of exact order tests the exponent and every quotient by a prime divisor of the exponent.
 - **Survivor coverage.** The exact sweep leaves 87, 130 and 9,628 surviving periods. The ledger checks one terminal record per survivor. The full replay must also reproduce the sieve and progression searches, which establish that every relevant period and every smaller eligible prime were considered.
 - **Prior work.** Daniel Suteu published the upper bounds for the eight- and nine-factor cases and the common-period minimization approach. The Mers Project supplied the previously listed factors used for the ten-prime witness. The new claims concern exact minimality and the resulting counterexample to the earlier period restriction. See the [original audit](original-evidence/AUDIT.md) for citations.
+
+The [period-structure note](validation/period-structure.md) derives the quadratic-character constraint and reproduces the corrected finite-sample comparison.
 
 ## Use of AI tools
 

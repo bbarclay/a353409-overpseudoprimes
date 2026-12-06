@@ -37,7 +37,7 @@ int main(int argc,char**argv){
   for(u64 i=0;i<m;i++){ if(fscanf(in,"%" SCNu64,&pr[np])!=1) return 1; mpz_mul_ui(K,K,pr[np]); np++; }
   u64 M=(L&1)?2*L:L; int r=KK-np; u64 k=(E+M-1)/M, kstart=k; const int BL=1<<14; static char mark[1<<14]; const char*res=0; u64 X=E;
   while(!res){
-    if(r==0){res="FULL";break;}
+    if(r==0){X=pr[np-1];res="FULL";break;}
     u64 nb=M*k+1; X=nb-1;   // every prime of order L up to X is listed
     mpz_set_ui(t,nb); mpz_pow_ui(t,t,r);            // (X+1)^r
     if(hasC && mpz_cmp(C,t)<0){res="ELIM_COFACTOR";break;}
