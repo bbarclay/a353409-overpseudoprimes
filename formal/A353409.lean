@@ -1,3 +1,4 @@
+import Mathlib.Data.List.Sublists
 import Mathlib.Data.Nat.GCD.BigOperators
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.Data.ZMod.Basic
@@ -108,6 +109,75 @@ theorem completion_lower_bound {s : Finset ℕ} {X K : ℕ} (h : ∀ p ∈ s, X 
     have := h p hp
     omega)
 
+/-- A minimum positive product contains every allowed factor smaller than a chosen one. -/
+theorem minimum_factors_downward {allowed : ℕ → Prop} {s : Finset ℕ} {p q : ℕ}
+    (hallowed : ∀ x ∈ s, allowed x) (hpos : ∀ x ∈ s, 0 < x)
+    (hmin : ∀ t : Finset ℕ, t.card = s.card → (∀ x ∈ t, allowed x) →
+      (∏ x ∈ s, x) ≤ ∏ x ∈ t, x)
+    (hp : allowed p) (hq : q ∈ s) (hlt : p < q) : p ∈ s := by
+  classical
+  by_contra hpout
+  have herase : p ∉ s.erase q := fun hm => hpout (Finset.mem_of_mem_erase hm)
+  have hcard : (insert p (s.erase q)).card = s.card := by
+    rw [Finset.card_insert_of_notMem herase, Finset.card_erase_of_mem hq]
+    have := Finset.card_pos.mpr (⟨q, hq⟩ : s.Nonempty)
+    omega
+  have hreplace := hmin (insert p (s.erase q)) hcard (by
+    intro x hx
+    rcases Finset.mem_insert.mp hx with rfl | he
+    · exact hp
+    · exact hallowed x (Finset.mem_of_mem_erase he))
+  have hrest : 0 < ∏ x ∈ s.erase q, x :=
+    Finset.prod_pos fun x hx => hpos x (Finset.mem_of_mem_erase hx)
+  have hsplit : (∏ x ∈ s.erase q, x) * q = ∏ x ∈ s, x := by
+    simpa only [id_eq] using Finset.prod_erase_mul s id hq
+  rw [Finset.prod_insert herase, ← hsplit] at hreplace
+  rw [mul_comm p] at hreplace
+  exact (not_lt_of_ge hreplace) (Nat.mul_lt_mul_of_pos_left hlt hrest)
+
+/-- An odd prime of order L is 1 modulo lcm(2,L), the stride used in the search. -/
+theorem prime_progression {p L : ℕ} (hp : p.Prime) (htwo : 2 < p)
+    (horder : baseOrder p = L) : ∃ j, p = Nat.lcm 2 L * j + 1 := by
+  let _ : Fact p.Prime := ⟨hp⟩
+  have hne : (2 : ZMod p) ≠ 0 := by
+    intro h
+    have hz := (ZMod.natCast_eq_natCast_iff' 2 0 p).1 (by simpa using h)
+    simp [Nat.mod_eq_of_lt htwo] at hz
+  have hdiv : L ∣ p - 1 := horder ▸ ZMod.orderOf_dvd_card_sub_one hne
+  have hodd := hp.eq_two_or_odd.resolve_left (by omega)
+  have hdiv2 : 2 ∣ p - 1 := by omega
+  obtain ⟨j, hj⟩ := Nat.lcm_dvd hdiv2 hdiv
+  exact ⟨j, by omega⟩
+
+/-- The initial progression index is the ceiling of the sieve frontier divided by the stride. -/
+theorem first_multiplier_le {E M j : ℕ} (hM : 0 < M) (h : E < M * j + 1) :
+    (E + M - 1) / M ≤ j := by
+  apply (Nat.div_le_iff_le_mul_add_pred hM).2
+  omega
+
+/-- Increasing progression multipliers are bounded by the first consecutive possible values. -/
+theorem progression_lower_bound {M first r : ℕ} {j : ℕ → ℕ}
+    (hfirst : first ≤ j 0) (hsteps : ∀ i < r, j i < j (i + 1)) :
+    (∏ i ∈ Finset.range r, (M * (first + i) + 1)) ≤
+      ∏ i ∈ Finset.range r, (M * j i + 1) := by
+  have hindex (i : ℕ) (hi : i ≤ r) : first + i ≤ j i := by
+    induction i with
+    | zero => simpa using hfirst
+    | succ i ih =>
+      have hprev := ih (by omega)
+      have hnext := hsteps i (by omega)
+      omega
+  apply Finset.prod_le_prod
+  intro i hi
+  exact Nat.succ_le_succ (Nat.mul_le_mul_left _ (hindex i (Finset.mem_range.mp hi).le))
+
+/-- A presieve factor smaller than the candidate is enough to reject primality. -/
+theorem reject_by_proper_divisor {q p : ℕ} (hq : 1 < q) (hlt : q < p) (hd : q ∣ p) :
+    ¬ p.Prime := by
+  intro hp
+  have := (Nat.dvd_prime hp).1 hd
+  omega
+
 /-- A checked search over common-order prime sets implies global minimality.
 
 The hypothesis `checked` is the exhaustiveness obligation for the computational search. -/
@@ -203,6 +273,153 @@ theorem half_power_of_even_order {p e : ℕ} (hp : p.Prime) (he : 0 < e)
     omega
   · exact h
 
+/-- Remove any factors shared with the supplied blockers, one gcd per list entry. -/
+def stripFactors (n : ℕ) (blockers : List ℕ) : ℕ :=
+  blockers.foldl (fun m b => m / m.gcd b) n
+
+def residual (L : ℕ) (exponents known : List ℕ) : ℕ :=
+  stripFactors (2 ^ L - 1) (exponents.map (fun e => 2 ^ e - 1) ++ known)
+
+private theorem prime_dvd_stripFactors {p n : ℕ} {blockers : List ℕ}
+    (hp : p.Prime) (hn : p ∣ n) (hblock : ∀ b ∈ blockers, ¬ p ∣ b) :
+    p ∣ stripFactors n blockers := by
+  induction blockers generalizing n with
+  | nil => exact hn
+  | cons b bs ih =>
+    change p ∣ stripFactors (n / n.gcd b) bs
+    apply ih
+    · have hd : p ∣ n / n.gcd b * n.gcd b := by
+        simpa only [Nat.div_mul_cancel (Nat.gcd_dvd_left n b)] using hn
+      exact (hp.dvd_mul.mp hd).resolve_right
+        (fun hd' => hblock b (by simp) (hd'.trans (Nat.gcd_dvd_right n b)))
+    · exact fun q hq => hblock q (List.mem_cons_of_mem b hq)
+
+/-- No prime of exact order L divides a Mersenne number at a smaller positive exponent. -/
+private theorem order_dvd_of_dvd_mersenne {p e : ℕ}
+    (h : p ∣ 2 ^ e - 1) : baseOrder p ∣ e := by
+  have he' : 1 ≤ (2 : ℕ) ^ e := Nat.one_le_pow _ _ (by decide)
+  have hm : (1 : ℕ) ≡ 2 ^ e [MOD p] := Nat.modEq_of_dvd' he' h
+  apply orderOf_dvd_of_pow_eq_one
+  simpa using (ZMod.natCast_eq_natCast_iff _ _ _).2 hm.symm
+
+theorem order_prime_dvd_residual {p L : ℕ} {exponents known : List ℕ}
+    (hp : p.Prime) (ho : baseOrder p = L)
+    (hexponents : ∀ e ∈ exponents, 0 < e ∧ e < L)
+    (hknown : ∀ q ∈ known, ¬ p ∣ q) :
+    p ∣ residual L exponents known := by
+  unfold residual
+  apply prime_dvd_stripFactors hp
+  · have hm : (2 ^ L : ℕ) ≡ 1 [MOD p] := by
+      apply (ZMod.natCast_eq_natCast_iff _ _ _).1
+      have h := pow_orderOf_eq_one (2 : ZMod p)
+      change (2 : ZMod p) ^ baseOrder p = 1 at h
+      rw [ho] at h
+      simpa using h
+    exact hm.symm.dvd'
+  · intro b hb hd
+    rcases List.mem_append.mp hb with hm | hk
+    · obtain ⟨e, he, rfl⟩ := List.mem_map.mp hm
+      have ⟨hepos, helt⟩ := hexponents e he
+      have hdiv := order_dvd_of_dvd_mersenne hd
+      rw [ho] at hdiv
+      exact (not_le_of_gt helt) (Nat.le_of_dvd hepos hdiv)
+    · exact hknown b hk hd
+
+/-- The independently stripped residual bounds every tuple of unseen exact-order primes. -/
+theorem cofactor_excludes {s : Finset ℕ} {L X : ℕ} {exponents known : List ℕ}
+    (hexponents : ∀ e ∈ exponents, 0 < e ∧ e < L)
+    (hknown : ∀ q ∈ known, 0 < q ∧ q ≤ X)
+    (hres : 0 < residual L exponents known)
+    (hbound : residual L exponents known < (X + 1) ^ s.card)
+    (hNew : ∀ p ∈ s, p.Prime ∧ baseOrder p = L ∧ X < p) : False := by
+  have hs : s ⊆ (residual L exponents known).primeFactors := by
+    intro p hps
+    obtain ⟨hp, ho, hX⟩ := hNew p hps
+    refine Nat.mem_primeFactors.mpr ⟨hp, ?_, hres.ne'⟩
+    apply order_prime_dvd_residual hp ho hexponents
+    intro q hq hd
+    exact (not_le_of_gt (lt_of_le_of_lt (hknown q hq).2 hX)) (Nat.le_of_dvd (hknown q hq).1 hd)
+  have hdiv : (∏ p ∈ s, p) ∣ residual L exponents known :=
+    (Finset.prod_dvd_prod_of_subset _ _ id hs).trans (Nat.prod_primeFactors_dvd _)
+  have hmin : (X + 1) ^ s.card ≤ ∏ p ∈ s, p := by
+    simpa using (completion_lower_bound (K := 1) fun p hp => (hNew p hp).2.2)
+  exact (not_lt_of_ge (hmin.trans (Nat.le_of_dvd hres hdiv))) hbound
+
+/-- A residual of one proves the prime list complete when the supplied factors are prime. -/
+theorem factored_contains {p L : ℕ} {exponents known : List ℕ}
+    (hp : p.Prime) (ho : baseOrder p = L)
+    (hexponents : ∀ e ∈ exponents, 0 < e ∧ e < L)
+    (hknown : ∀ q ∈ known, q.Prime)
+    (hres : residual L exponents known = 1) : p ∈ known := by
+  by_contra hnot
+  have hd := order_prime_dvd_residual hp ho hexponents (known := known) ?_
+  · rw [hres] at hd
+    exact hp.not_dvd_one hd
+  · intro q hq h
+    exact hnot (((Nat.prime_dvd_prime_iff_eq hp (hknown q hq)).mp h) ▸ hq)
+
+structure LedgerRow where
+  period : ℕ
+  ceiling : ℕ
+  known : List ℕ
+  exponents : List ℕ := []
+
+def productCheck (k N : ℕ) (row : LedgerRow) : Bool :=
+  decide (row.known.length ≤ k) &&
+  row.known.all (fun q => decide (0 < q ∧ q ≤ row.ceiling)) &&
+  decide (N < row.known.prod * (row.ceiling + 1) ^ (k - row.known.length))
+
+def cofactorCheck (k : ℕ) (row : LedgerRow) : Bool :=
+  let R := residual row.period row.exponents row.known
+  decide (0 < row.period ∧ row.known.length < k) &&
+  row.exponents.all (fun e => decide (0 < e ∧ e < row.period)) &&
+  row.known.all (fun q => decide (0 < q ∧ q ≤ row.ceiling)) &&
+  decide (0 < R ∧ R < (row.ceiling + 1) ^ (k - row.known.length))
+
+def factoredCheck (k N : ℕ) (row : LedgerRow) : Bool :=
+  decide (0 < row.period ∧ row.known.Nodup) &&
+  row.exponents.all (fun e => decide (0 < e ∧ e < row.period)) &&
+  decide (residual row.period row.exponents row.known = 1) &&
+  (row.known.sublistsLen k).all (fun ps => decide (N < ps.prod))
+
+theorem productCheck_excludes {k N : ℕ} {row : LedgerRow} {s : Finset ℕ}
+    (h : productCheck k N row = true) (hcard : s.card = k - row.known.length)
+    (habove : ∀ p ∈ s, row.ceiling < p) :
+    N < row.known.prod * ∏ p ∈ s, p := by
+  simp only [productCheck, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
+  have hlower := completion_lower_bound (K := row.known.prod) habove
+  rw [hcard] at hlower
+  exact h.2.trans_le hlower
+
+theorem cofactorCheck_excludes {k : ℕ} {row : LedgerRow} {s : Finset ℕ}
+    (h : cofactorCheck k row = true) (hcard : s.card = k - row.known.length)
+    (hNew : ∀ p ∈ s, p.Prime ∧ baseOrder p = row.period ∧ row.ceiling < p) : False := by
+  simp only [cofactorCheck, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
+  obtain ⟨⟨⟨_, hexp⟩, hknown⟩, hpos, hbound⟩ := h
+  rw [← hcard] at hbound
+  exact cofactor_excludes hexp hknown hpos hbound hNew
+
+/-- The factor list is complete if its members are prime. Then every k-prime subset costs more. -/
+theorem factoredCheck_excludes {k N : ℕ} {row : LedgerRow} {s : Finset ℕ}
+    (h : factoredCheck k N row = true) (hknown : ∀ p ∈ row.known, p.Prime)
+    (hcard : s.card = k) (hprime : ∀ p ∈ s, p.Prime ∧ baseOrder p = row.period) :
+    N < ∏ p ∈ s, p := by
+  classical
+  simp only [factoredCheck, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
+  obtain ⟨⟨⟨⟨_, hnd⟩, hexp⟩, hres⟩, hbound⟩ := h
+  let ps := row.known.filter (· ∈ s)
+  have hps : ps.toFinset = s := by
+    ext p
+    simp only [ps, List.mem_toFinset, List.mem_filter, decide_eq_true_eq]
+    exact ⟨And.right, fun hp =>
+      ⟨factored_contains (hprime p hp).1 (hprime p hp).2 hexp hknown hres, hp⟩⟩
+  have hsub : List.Sublist ps row.known := List.filter_sublist
+  have hnodup := hnd.sublist hsub
+  have hlen : ps.length = k := by rw [← List.toFinset_card_of_nodup hnodup, hps, hcard]
+  have hb := hbound ps (List.mem_sublistsLen.mpr ⟨hsub, hlen⟩)
+  rw [← hps, List.prod_toFinset _ hnodup, List.map_id']
+  exact hb
+
 def candidate10 : ℕ :=
   220234821729163723760451202150015761392848131842422766258893226606689972831789742141
 
@@ -226,16 +443,8 @@ theorem exceptional_interval {j : ℕ} (hlo : 10 ^ 9 < 369636 * j + 1)
 theorem exceptional_prime_in_range {p : ℕ} (hp : p.Prime) (ho : baseOrder p = 369636)
     (hlo : 10 ^ 9 < p) (hhi : nineProduct * p ≤ candidate10) :
     ∃ j, p = 369636 * j + 1 ∧ 2706 ≤ j ∧ j ≤ 475519543516 := by
-  let _ : Fact p.Prime := ⟨hp⟩
-  have hsmall : 2 < p := by omega
-  have hne : (2 : ZMod p) ≠ 0 := by
-    intro h
-    have hz := (ZMod.natCast_eq_natCast_iff' 2 0 p).1 (by simpa using h)
-    simp [Nat.mod_eq_of_lt hsmall] at hz
-  have hd : baseOrder p ∣ p - 1 := ZMod.orderOf_dvd_card_sub_one hne
-  rw [ho] at hd
-  obtain ⟨j, hj⟩ := hd
-  have heq : p = 369636 * j + 1 := by omega
+  obtain ⟨j, hj⟩ := prime_progression hp (by omega) ho
+  have heq : p = 369636 * j + 1 := by simpa only [show Nat.lcm 2 369636 = 369636 by decide] using hj
   refine ⟨j, heq, ?_⟩
   exact exceptional_interval (by simpa only [← heq] using hlo)
     (by simpa only [← heq] using hhi)

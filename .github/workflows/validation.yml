@@ -23,3 +23,38 @@ jobs:
         with:
           name: validation-logs
           path: ${{ runner.temp }}/a353409/
+
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r validation/requirements.txt
+      - name: Generate the proof checks
+        run: |
+          python formal/generate_checks.py > "$RUNNER_TEMP/CheckA353409.lean"
+          python formal/generate_ledger_checks.py > "$RUNNER_TEMP/CheckLedger.lean"
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: mathlib
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Verify the proofs in Lean
+        working-directory: mathlib
+        run: |
+          lake exe cache get Mathlib/Data/List/Sublists.lean Mathlib/Data/Nat/GCD/BigOperators.lean Mathlib/Data/Nat/Squarefree.lean Mathlib/Data/ZMod/Basic.lean Mathlib/FieldTheory/Finite/Basic.lean Mathlib/GroupTheory/OrderOfElement.lean Mathlib/Tactic.lean Mathlib/Tactic/Primality/Lucas.lean
+          lake env lean --wfail "$RUNNER_TEMP/CheckA353409.lean"
+          lake env lean --wfail "$RUNNER_TEMP/CheckLedger.lean"

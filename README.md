@@ -29,7 +29,9 @@ The checker verifies primality, products and exact orders. To check the recorded
 python validation/validate.py quick --out /tmp/a353409-quick
 ```
 
-The [validation guide](validation/README.md) lists dependencies for a full replay and explains what each command checks. [GitHub Actions](https://github.com/bbarclay/a353409-overpseudoprimes/actions/workflows/validation.yml) runs the quick check and replays one block of the upper scan.
+The [validation guide](validation/README.md) lists dependencies for a full replay and explains what each command checks. [GitHub Actions](https://github.com/bbarclay/a353409-overpseudoprimes/actions/workflows/validation.yml) runs the quick check, replays one block of the upper scan and verifies the Lean proofs.
+
+The [referee guide](validation/REFEREE.md) gives the review order, exact cutoffs and replay commands.
 
 ## Where to look first
 
@@ -37,7 +39,7 @@ For each order of 2, the smallest possible qualifying product uses the smallest 
 
 The case I would start with as a referee is **order 369636**, where the product of nine known primes sets the search limit for a possible tenth. The [exceptional scan](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html#scan) gives the candidate interval, the two scan protocols and links to the reports. The [exact ledgers and certificates](ledger/README.md) account for the other surviving classes.
 
-The [Lean checks](formal/README.md) verify the witness prime factors and orders, the reduction to the search, and the recorded exceptional interval and hits. The formal minimality implication treats search completeness as a premise.
+The [Lean checks](formal/README.md) verify the witnesses, the reduction to the search, the ledger arithmetic, and the recorded exceptional interval and hits. The formal minimality implication treats search completeness as a premise.
 
 ## Cite or get in touch
 
