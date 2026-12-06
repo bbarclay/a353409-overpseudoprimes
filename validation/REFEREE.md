@@ -1,6 +1,6 @@
 # Referee guide for A353409
 
-The proposed extension covers a(8), a(9) and a(10). The statement at a(11) is an upper bound. The [computation note](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html) contains the definitions, values and references. The [Zenodo DOI](https://doi.org/10.5281/zenodo.24884025) identifies evidence release v1.0.0. The formal checks and follow-up replays are on `main`, so cite their commit separately.
+The [proposed OEIS extension and b-file](../submission/README.md) cover a(8), a(9) and a(10). The statement at a(11) is an upper bound. The [computation note](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html) contains the definitions, values and references. The [Zenodo DOI](https://doi.org/10.5281/zenodo.24884025) identifies evidence release v1.0.0. The formal checks and follow-up replays are on `main`, so cite their commit separately.
 
 ## Review order
 
