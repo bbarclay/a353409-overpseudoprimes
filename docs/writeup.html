@@ -26,20 +26,32 @@
 <main class="wrap paper" id="main">
   <article>
     <header>
-      <p class="kicker">Computational note</p>
       <h1>Proposed minima for the base-2 overpseudoprime sequence A353409</h1>
       <p>Brandon Barclay · December 5, 2026</p>
-      <p class="lede">Daniel Suteu’s published upper bounds for eight and nine distinct prime factors survived my search for smaller examples. For ten factors I found an 84-digit candidate that improves Suteu’s earlier 162-digit upper bound. This note gives the minimality argument and identifies which parts a reader can check from the recorded evidence.</p>
+      <p class="lede">I wanted to know whether Daniel Suteu’s bounds for eight and nine prime factors could be lowered. The search found no smaller products. At ten factors it found an 84-digit candidate, improving Suteu’s 162-digit bound.</p>
       <p class="callout">The three values are proposed for OEIS. Daniel Suteu reported that his own program reproduced them. <a href="https://oeis.org/draft/A353409">OEIS discussion</a></p>
-      <p><a href="https://bbarclay.github.io/a353409-overpseudoprimes/">Project site</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/releases/tag/v1.0.0">Evidence release v1.0.0</a> · <a href="https://doi.org/10.5281/zenodo.24884025">Zenodo DOI</a></p>
+      <p><a href="#reproduce">Check the three values</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/339b997/submission/b353409.txt">Values as plain text</a></p>
       <nav class="sections" aria-label="Contents">
         <a href="#results">Results</a><a href="#method">Method</a><a href="#scan">Exceptional scan</a><a href="#reproduce">Reproduction</a><a href="#references">References</a>
       </nav>
     </header>
 
+    <section id="reproduce">
+      <h2>Start with the factorizations</h2>
+      <p>Download and unzip the single ZIP at Zenodo. From the extracted directory, run these two commands with Python 3.10 or newer. <a href="https://doi.org/10.5281/zenodo.24884025">Archived release v1.0.0</a></p>
+      <pre tabindex="0"><code>python -m pip install -r validation/requirements.txt
+python verify.py</code></pre>
+      <ul>
+        <li><code>verify.py</code> checks primality, the three products and their common orders.</li>
+        <li><code>validation/validate.py quick</code> checks the saved certificates, ledger arithmetic and scan reports. It needs PARI/GP.</li>
+        <li><code>validation/validate.py full</code> reruns the prime sieve and both searches for smaller values. It also needs GMP and C and C++17 compilers. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/validation/README.md">Commands and dependencies</a></li>
+      </ul>
+      <p>The referee guide gives the expected counts and endpoints and links the later Lean checks. Lean checks the witnesses, the reduction, the ledger arithmetic, and the recorded scan boundaries and hits. Search completeness remains a premise of the formal argument. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/main/validation/REFEREE.md">Referee guide</a></p>
+    </section>
+
     <section id="results">
-      <h2>Results and scope</h2>
-      <p>For odd composite <var>n</var>, the overpseudoprime property says that all divisors <var>d</var> &gt; 1 of <var>n</var> have the same multiplicative order of 2. The sequence <var>a</var>(<var>k</var>) asks for the least such <var>n</var> with exactly <var>k</var> distinct prime factors. The divisor-order characterization is from Shevelev and coauthors. <a href="https://cs.uwaterloo.ca/journals/JIS/VOL15/Castillo/castillo2.html">Overpseudoprimes and primover numbers</a> · <a href="https://oeis.org/A353409">OEIS A353409</a></p>
+      <h2>Values and factorizations</h2>
+      <p>A base-2 overpseudoprime is an odd composite whose divisors greater than 1 all have the same multiplicative order of 2. Here <var>a</var>(<var>k</var>) is the least such number with exactly <var>k</var> distinct prime factors. <a href="https://cs.uwaterloo.ca/journals/JIS/VOL15/Castillo/castillo2.html">Overpseudoprimes and primover numbers</a> · <a href="https://oeis.org/A353409">OEIS A353409</a></p>
       <div class="result">
         <div class="term"><var>a</var>(8)</div><code class="value">98117433931341406381352476618801951316878459720486433149</code>
       </div>
@@ -61,14 +73,14 @@
       <h3>Eleven factors</h3>
       <p>A verified product of eleven distinct primes of order 10628204 gives this upper bound for <var>a</var>(11).</p>
       <code class="value">1980367255268696023890985170477036376010196497174340597352921327107076744239219022325550919892580126159029</code>
-      <p>The minimality computation described here covers indices 8, 9 and 10. At index 11 this note establishes the upper bound on the strength of the witness. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/validation/additional-witnesses.json">Eleven-factor certificate input</a></p>
+      <p>The eleven primes are listed in the witness file. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/validation/additional-witnesses.json">Eleven-factor certificate input</a></p>
     </section>
 
     <section id="method">
-      <h2>How the search proves a minimum</h2>
-      <p>If <var>n</var> qualifies, the product of its distinct prime divisors qualifies too. Each divisor of that product was already a divisor of <var>n</var>. It suffices to minimize over squarefree products. Conversely, when distinct primes all have order <var>L</var>, the Chinese remainder theorem gives order <var>L</var> for the product and every nontrivial divisor. Thus for each <var>L</var> one needs the product of its first <var>k</var> primes, if that many exist. Suteu’s search uses this reduction. <a href="https://oeis.org/A353409/a353409.pl.txt">Suteu’s program</a></p>
+      <h2>The minimality search</h2>
+      <p>A minimum is squarefree. Removing repeated factors preserves the number of distinct primes and the common order of its divisors. The Chinese remainder theorem gives the converse for a product of distinct primes of the same order. Thus each order <var>L</var> contributes at most one product to compare, formed from the smallest <var>k</var> primes of that order. Suteu’s program uses the same reduction. <a href="https://oeis.org/A353409/a353409.pl.txt">Suteu’s program</a></p>
       <h3>Which orders can compete?</h3>
-      <p>Let <var>N</var> be the candidate. Every competing product at most <var>N</var> has a smallest prime at most ⌊<var>N</var><sup>1/<var>k</var></sup>⌋. An exact sieve enumerates all 50,847,533 odd primes below 10<sup>9</sup> and computes their orders. A separate C++ checker checks prime coverage and every order in the stream. If an order class needs more primes, the smallest possible new values lie in the progression 1 modulo lcm(2, <var>L</var>). Multiplying the observed prefix by the first admissible progression values gives a lower bound. The filter discards a class only when that integer exceeds <var>N</var>. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/validation/check_pairs.cpp">Prime-stream checker</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/ledger/stage1_exact.c">Integer filter</a></p>
+      <p>Let <var>N</var> be the candidate. Every competing product at most <var>N</var> has a smallest prime at most ⌊<var>N</var><sup>1/<var>k</var></sup>⌋. An exact sieve enumerates all 50,847,533 odd primes below 10<sup>9</sup> and computes their orders. A separate C++ program verifies the completeness of the prime list and recomputes the orders. If an order class needs more primes, the smallest possible new values lie in the progression 1 modulo lcm(2, <var>L</var>). Multiplying the observed prefix by the first admissible progression values gives a lower bound. The filter discards a class only when that integer exceeds <var>N</var>. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/validation/check_pairs.cpp">Prime-stream checker</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/ledger/stage1_exact.c">Integer filter</a></p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Exact search accounting"><table>
         <thead><tr><th scope="col">Exact replay</th><th scope="col">8 factors</th><th scope="col">9 factors</th><th scope="col">10 factors</th></tr></thead>
         <tbody>
@@ -84,7 +96,7 @@
       </table></div>
       <h3>Resolving the remaining classes</h3>
       <p>With a verified prefix through <var>X</var>, let <var>K</var> be its product and <var>r</var> the number of primes still needed. A product of the first <var>k</var> primes is at least <var>K</var>(<var>X</var> + 1)<sup><var>r</var></sup>. For the cofactor test, every prime of exact order <var>L</var> divides Φ<sub><var>L</var></sub>(2). A prime divisor of that cyclotomic value whose order is smaller than <var>L</var> divides <var>L</var>, so primes dividing <var>L</var> can be removed along with known primes of exact order. Indeed, if <var>p</var> does not divide <var>L</var>, then <var>x</var><sup><var>L</var></sup> − 1 has no repeated roots modulo <var>p</var>. A residue of order <var>d</var> &lt; <var>L</var> already vanishes on a cyclotomic factor of <var>x</var><sup><var>d</var></sup> − 1 and cannot also vanish on Φ<sub><var>L</var></sub>. If the remaining cofactor is below (<var>X</var> + 1)<sup><var>r</var></sup>, it cannot contain the missing primes. A complete factorization instead provides the entire class.</p>
-      <p>The ordinary resolver walks each progression in order. Its small-prime sieve discards composite candidates, and the modular checks verify exact order for primes. It uses the first twelve prime bases for deterministic Miller-Rabin and guards its Montgomery arithmetic at 2<sup>63</sup>. The ledger uses saved PARI ECPP certificates for larger listed primes, binds each certificate to its integer, and checks cyclotomic products by exact division. The exact ledgers record one disposition for each surviving class. They match the regenerated ledgers byte for byte. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/tree/v1.0.0/ledger">Ledgers, resolver and certificates</a> · <a href="https://doi.org/10.1090/mcom/3134">Sorenson and Webster</a></p>
+      <p>The resolver scans each progression in increasing order, using deterministic Miller–Rabin below 2<sup>63</sup> and checking exact orders by modular exponentiation. The ledger checker verifies PARI ECPP certificates for larger listed primes and checks cyclotomic products by exact division. The regenerated ledgers match the archive byte for byte. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/tree/v1.0.0/ledger">Ledgers, resolver and certificates</a> · <a href="https://doi.org/10.1090/mcom/3134">Sorenson and Webster</a></p>
     </section>
 
     <section id="scan">
@@ -99,21 +111,12 @@
           <tr><th scope="row">Portable C++ replay, half-power test</th><td>2,706</td><td>476</td><td>76,961,388,516</td><td>43</td></tr>
         </tbody>
       </table></div>
-      <p>The runs use different start points, presieves and necessary congruences. The original upper interval reports 17 composite hits and the prime 136345794094532497, whose order is 123212. The wider scalar record recovers exactly two primes of order 369636 above the sieve bound. They are the eighth and ninth primes already listed. A separate Metal replay agreed on all 26 preliminary hits, with the final three multipliers also checked directly. The portable C++ replay matched the archived counts and hit lists on all 473 upper blocks and found the same two exact-order primes over the full interval. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/original-evidence/reference/ten/run-evidence/passed_ranges.tsv">Archived upper interval</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/69972e6e83e33c9bac51e0de7671436f3a79ef31/validation/runs/2026-12-05-scalar.tsv">Follow-up scalar replay</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/main/validation/runs/2026-12-05-portable.tsv">Portable C++ replay</a></p>
+      <p>The wider scalar and C++ runs found just two primes of order 369636 above one billion, the eighth and ninth primes already listed. The C++ run also matched the archived counts and hit lists in all 473 upper blocks. The preliminary hit counts differ because the runs use different sieves or congruences. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/original-evidence/reference/ten/run-evidence/passed_ranges.tsv">Archived upper interval</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/69972e6e83e33c9bac51e0de7671436f3a79ef31/validation/runs/2026-12-05-scalar.tsv">Follow-up scalar replay</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/main/validation/runs/2026-12-05-portable.tsv">Portable C++ replay</a></p>
     </section>
 
     <section id="conclusion">
       <h2>Minimality conclusion</h2>
-      <p>Every qualifying product at most the candidate must come from a period counted in the search. At each index, one surviving class has its first <var>k</var> primes multiply to the candidate, while the other classes are excluded. For ten factors, the separate scan closes order 369636 by exhausting the progression through the exact quotient cutoff. Together these checks support the proposed exact values.</p>
-    </section>
-
-    <section id="reproduce">
-      <h2>How to check the result</h2>
-      <p>Unzip the <a href="https://doi.org/10.5281/zenodo.24884025">Zenodo release</a> and work from the extracted repository root. Start with the three factorizations. This takes Python 3.10 or newer and SymPy.</p>
-      <pre tabindex="0"><code>python -m pip install -r validation/requirements.txt
-python verify.py</code></pre>
-      <p>To check the recorded eliminations and certificates, install PARI/GP and run <code>python validation/validate.py quick --out /tmp/a353409-quick</code>. To check minimality by rerunning the searches, use <code>python validation/validate.py full --threads 8 --out /tmp/a353409-full</code> in a fresh output directory. The full replay also needs C and C++17 compilers and GMP development files. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/validation/README.md">Instructions for the archived release</a></p>
-      <p>The referee guide gives the expected counts and endpoints, including the order-369636 scan, and links the later Lean checks. Lean checks the witnesses, the reduction, the arithmetic in the ledger and the recorded scan boundaries and hits. Exhaustiveness of the searches remains a premise of the formal argument. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/main/validation/REFEREE.md">Referee guide</a></p>
+      <p>For each index, one order class attains the proposed value. The ledger and the order-369636 scan account for all other classes that could compete.</p>
     </section>
 
     <section id="references">
