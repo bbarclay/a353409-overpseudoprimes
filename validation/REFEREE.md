@@ -2,6 +2,10 @@
 
 The [proposed OEIS extension and b-file](../submission/README.md) cover a(8), a(9) and a(10). The statement at a(11) is an upper bound. The [computation note](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html) contains the definitions, values and references. The [Zenodo DOI](https://doi.org/10.5281/zenodo.24884025) identifies evidence release v1.0.0. The formal checks and follow-up replays are on `main`, so cite their commit separately.
 
+## Start here
+
+The archive contains a single ZIP. Run `python verify.py` for the three factorizations. The `quick` command checks the archived ledger and certificates. The `full` command reruns both searches. [Instructions for the archived release](https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/validation/README.md)
+
 ## Review order
 
 1. **Check the witnesses.** Run `python verify.py`. The [Lean witness checks](../formal/README.md) also certify the primality, product and exact orders of the four factorizations. This establishes the upper bounds and the claimed order of each candidate.
@@ -34,4 +38,4 @@ Use a clean output directory for a fresh scan. For a short replay, `--range 1` c
 
 The witness checks, the ledger arithmetic and the interval endpoints can be verified from finite inputs. The [Lean ledger check](../formal/README.md) tests every terminal inequality and uses a separate gcd calculation for the cofactor and factored rows. It still relies on complete prime prefixes and the supplied primality checks for the factored rows. The claim that a smaller candidate is absent additionally requires search completeness. A referee should check that the prime stream covers its stated bound, every relevant period reaches a valid disposition, and each progression search visits every eligible prime up to its cutoff. For the 369636 case, the two reported exact-order primes above one billion are 1149937597 and 12770184529, both in the nine-prime list. The remaining question for an independent full replay is whether it finds any additional prime of that order through the cutoff.
 
-The [full portable C++ replay](runs/2026-12-05-portable.tsv) matched every archived upper block and recovered exactly those two primes above the sieve cutoff. The full-power scalar and Metal runs reached the same result using a different presieve and congruence. These are internal replays. A genuinely external replay of the ordinary and exceptional stages remains the most valuable additional evidence for the proposed minima. Please use the [issue tracker](https://github.com/bbarclay/a353409-overpseudoprimes/issues) for corrections or reproducibility reports.
+The [full portable C++ replay](runs/2026-12-05-portable.tsv) matched every archived upper block and recovered exactly those two primes above the sieve cutoff. The full-power scalar and Metal runs reached the same result using a different presieve and congruence. These are internal replays. Daniel Suteu reported independently reproducing all three values with his own program. [OEIS discussion](https://oeis.org/draft/A353409) Please use the [issue tracker](https://github.com/bbarclay/a353409-overpseudoprimes/issues) for corrections or reproducibility reports.

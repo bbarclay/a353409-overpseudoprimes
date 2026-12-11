@@ -1,8 +1,8 @@
 # A353409 proposed extension
 
-**Status on December 5, 2026.** This packet is available for independent verification before submission. The [live OEIS entry](https://oeis.org/A353409) lists exact terms through a(7), with Daniel Suteu’s upper bounds for a(8) and a(9).
+**Status on December 11, 2026.** The proposed extension is in the OEIS draft discussion. The [live OEIS entry](https://oeis.org/A353409) lists exact terms through a(7), with Daniel Suteu’s upper bounds for a(8) and a(9).
 
-**Scope for editorial review.** The proposed exact terms are a(8), a(9) and a(10), supported by a computational minimality argument. The result for a(11) is an upper bound. External replication is pending. The [Lean checks](../formal/README.md) verify the witnesses, mathematical reduction, terminal ledger arithmetic, exceptional interval and all reported scalar hits. Exhaustiveness of the underlying searches remains a premise of the formal conclusion.
+**Scope for editorial review.** The proposed exact terms are a(8), a(9) and a(10), supported by a computational minimality argument. The result for a(11) is an upper bound. Daniel Suteu reported independently reproducing all three values. [OEIS discussion](https://oeis.org/draft/A353409) The [Lean checks](../formal/README.md) verify the witnesses, mathematical reduction, terminal ledger arithmetic, exceptional interval and all reported scalar hits. Exhaustiveness of the underlying searches remains a premise of the formal conclusion.
 
 ## Files and links
 

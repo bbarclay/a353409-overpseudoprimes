@@ -30,7 +30,7 @@
       <h1>Proposed minima for the base-2 overpseudoprime sequence A353409</h1>
       <p>Brandon Barclay · December 5, 2026</p>
       <p class="lede">Daniel Suteu’s published upper bounds for eight and nine distinct prime factors survived my search for smaller examples. For ten factors I found an 84-digit candidate that improves Suteu’s earlier 162-digit upper bound. This note gives the minimality argument and identifies which parts a reader can check from the recorded evidence.</p>
-      <p class="callout">The values are proposed exact terms. The witnesses and recorded computations have been checked within the project. An external replication is pending.</p>
+      <p class="callout">The three values are proposed for OEIS. Daniel Suteu reported that his own program reproduced them. <a href="https://oeis.org/draft/A353409">OEIS discussion</a></p>
       <p><a href="https://bbarclay.github.io/a353409-overpseudoprimes/">Project site</a> · <a href="https://github.com/bbarclay/a353409-overpseudoprimes/releases/tag/v1.0.0">Evidence release v1.0.0</a> · <a href="https://doi.org/10.5281/zenodo.24884025">Zenodo DOI</a></p>
       <nav class="sections" aria-label="Contents">
         <a href="#results">Results</a><a href="#method">Method</a><a href="#scan">Exceptional scan</a><a href="#reproduce">Reproduction</a><a href="#references">References</a>
@@ -108,15 +108,12 @@
     </section>
 
     <section id="reproduce">
-      <h2>Reproduction and limits of the checks</h2>
-      <p>The <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/main/validation/REFEREE.md">referee guide</a> gives the review order and expected checkpoints. Start with the <a href="https://bbarclay.github.io/a353409-overpseudoprimes/#reproduce">project reproduction page</a> or the <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/main/validation/README.md">repository validation guide</a>. Run from the repository root on 64-bit Linux or macOS. Use Python 3.10 or newer, SymPy and PARI/GP for the evidence checks, plus GMP headers and C and C++17 compilers for a replay.</p>
+      <h2>How to check the result</h2>
+      <p>Unzip the <a href="https://doi.org/10.5281/zenodo.24884025">Zenodo release</a> and work from the extracted repository root. Start with the three factorizations. This takes Python 3.10 or newer and SymPy.</p>
       <pre tabindex="0"><code>python -m pip install -r validation/requirements.txt
-python verify.py
-python validation/validate.py quick --out /tmp/a353409-quick
-python validation/validate.py full --threads 8 --out /tmp/a353409-full</code></pre>
-      <p>The first checker establishes that the three products qualify. The quick evidence check verifies the survivor-record arithmetic, primality certificates, recorded boundaries and hit classifications. The current checker reads the full-power and portable C++ reports as well. GitHub Actions runs the quick check, replays the first archived upper block and verifies the Lean proofs. Search completeness depends on the sieve and full progression replay. Use an empty output directory for a fresh run, then record the revision, compiler, machine and elapsed time.</p>
-      <p class="callout">If you check one stage, I’d like to see which revision and interval you used and what you found. Please send questions, corrections or replay output in a <a href="https://github.com/bbarclay/a353409-overpseudoprimes/issues">GitHub issue</a>.</p>
-      <p>In the <a href="https://github.com/bbarclay/a353409-overpseudoprimes/tree/main/formal">Lean checks</a>, the kernel verifies the four witnesses, the mathematical reduction, the terminal ledger arithmetic and the exceptional scan’s endpoints and reported hits. Completeness of the search remains a premise. The <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/main/validation/check_scan_windows.py">separate Python audit</a> replays sampled windows in every scalar block.</p>
+python verify.py</code></pre>
+      <p>To check the recorded eliminations and certificates, install PARI/GP and run <code>python validation/validate.py quick --out /tmp/a353409-quick</code>. To check minimality by rerunning the searches, use <code>python validation/validate.py full --threads 8 --out /tmp/a353409-full</code> in a fresh output directory. The full replay also needs C and C++17 compilers and GMP development files. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/v1.0.0/validation/README.md">Instructions for the archived release</a></p>
+      <p>The referee guide gives the expected counts and endpoints, including the order-369636 scan, and links the later Lean checks. Lean checks the witnesses, the reduction, the arithmetic in the ledger and the recorded scan boundaries and hits. Exhaustiveness of the searches remains a premise of the formal argument. <a href="https://github.com/bbarclay/a353409-overpseudoprimes/blob/main/validation/REFEREE.md">Referee guide</a></p>
     </section>
 
     <section id="references">
@@ -127,7 +124,7 @@ python validation/validate.py full --threads 8 --out /tmp/a353409-full</code></p
         <li>J. Sorenson and J. Webster. <a href="https://doi.org/10.1090/mcom/3134">Strong pseudoprimes to twelve prime bases</a>. Mathematics of Computation 86 (2017).</li>
         <li>Brandon Barclay. <a href="https://doi.org/10.5281/zenodo.24884025">A353409 values, code and evidence, version 1.0.0</a>. Cite this DOI for the frozen archive. Cite a commit separately when referring to later evidence.</li>
       </ul>
-      <p>I used ChatGPT and Claude extensively to develop and check the code and to edit the presentation. The searches, certificates and logs are the basis of the results. I am responsible for the claims.</p>
+      <p>I used ChatGPT and Claude to help draft and revise this write-up and to develop and check the code. I am responsible for the claims.</p>
     </section>
   </article>
 </main>

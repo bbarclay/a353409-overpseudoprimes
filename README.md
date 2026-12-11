@@ -12,7 +12,7 @@ Daniel Suteu had already published bounds for the eight- and nine-factor cases o
 | 9 | `1252977736815195675988249271013258909221812482895905512953752551821` | 369636 |
 | 10 | `220234821729163723760451202150015761392848131842422766258893226606689972831789742141` | 26140 |
 
-The factorizations are verified. The minimality argument uses an exhaustive computation with internal replications. External replication is pending. The [write-up](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html#results) lists the factors and gives the checked 106-digit upper bound for eleven factors.
+The factorizations are verified. Daniel Suteu reported reproducing all three values with his own program. [OEIS discussion](https://oeis.org/draft/A353409) The [write-up](https://bbarclay.github.io/a353409-overpseudoprimes/writeup.html#results) lists the factors and gives the checked 106-digit upper bound for eleven factors.
 
 ## Run the witness check
 
